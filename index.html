@@ -15,6 +15,29 @@ h1,h2,h3{margin:0;line-height:1.2}
 a{color:var(--teal2)}
 button{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ic{width:20px;height:20px;flex:none;stroke-width:1.9}
+nav.side a .lbl{display:flex;align-items:center;gap:9px}
+nav.side a .ic{color:var(--teal2)} nav.side a.on .ic{color:var(--gold)}
+.home-grid a .hi{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--teal2);margin-bottom:6px}
+.home-grid a .hi .ic{width:22px;height:22px}
+.home-grid a:hover .hi{background:var(--teal);color:var(--gold)}
+h2.ht{display:flex;align-items:center;gap:12px}
+h2.ht .hi{width:52px;height:52px;border-radius:14px;background:var(--teal);color:var(--gold);display:grid;place-items:center;flex:none}
+h2.ht .hi .ic{width:28px;height:28px}
+.vis{display:grid;gap:14px}
+.vbox{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:14px;padding:16px 18px}
+.vbox h3{font:700 24px Amiri,serif;color:var(--teal2);margin-bottom:6px}.vbox p{margin:0;font-size:18px;line-height:1.9}
+.calwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table.cal{width:100%;border-collapse:collapse;min-width:560px;background:var(--card);font-size:15.5px}
+table.cal th{background:var(--deep);color:#fff;padding:12px;text-align:start}
+table.cal td{padding:11px 12px;border-top:1px solid var(--line)}
+table.cal td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+table.cal tr.st td{background:#0e6b6714;font-weight:700}
+table.cal tr.hol td:first-child{border-inline-start:4px solid var(--gold)}
+table.cal tr.end td{background:#d4a01718;font-weight:700}
+@media(max-width:600px){table.cal{min-width:0;font-size:14px}table.cal td:not(:first-child){white-space:normal}table.cal td,table.cal th{padding:9px 8px}}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
 </style>
 </head>
 <body>
@@ -130,25 +153,637 @@ footer img{width:110px;height:110px;background:#fff;border-radius:10px;padding:6
 
 <script>
 {
-const FILES = {"plans": [{"t": "خطة أسبوعية (1)", "id": "1zuML79CEd3KUzkUDxo6iGrty2QTfxo2H", "k": "pdf"}, {"t": "خطة أسبوعية (2)", "id": "1y4I7NEdgzgMQes-JGPDeKyX8vPMVjiC-", "k": "pdf"}, {"t": "خطة أسبوعية (3)", "id": "1mzsAzOT52JnChfN6PKK2eGAJIJJh3CQK", "k": "pdf"}, {"t": "خطة أسبوعية (4)", "id": "1hmII1SkRqQ7gyRjke0xKtaNhVarNA-Pf", "k": "pdf"}, {"t": "خطة أسبوعية (5)", "id": "1_rdRZa9nqZ13t0k3-IQrbkC2G1uTTYLj", "k": "pdf"}, {"t": "خطة أسبوعية (6)", "id": "1Y7GQF6j4Aq707rP89QE21NseWLRE205b", "k": "pdf"}, {"t": "خطة أسبوعية (7)", "id": "1X-E2wAutMA6YX7TfeYkXZEKVQeVRttAJ", "k": "pdf"}, {"t": "خطة أسبوعية (8)", "id": "1G8Vq9G-wRogeZzGdtWc3ciWOqi82VfC5", "k": "pdf"}, {"t": "خطة أسبوعية (9)", "id": "1u2mDXUPHCYaQ6y7grK3eQaYVDhKqN_pl", "k": "pdf"}, {"t": "خطة أسبوعية (10)", "id": "1ovd4HQfUP-af2ER41ZbN7yBlDmrq4P7C", "k": "docx"}, {"t": "خطة أسبوعية (11)", "id": "1ojLw__50GLKpxPMuE8jzRYUXTrE4yhNl", "k": "docx"}, {"t": "خطة أسبوعية (12)", "id": "1jwuHL3mFrN4t9q1oinzcjlmPkJkbU2cE", "k": "docx"}, {"t": "خطة أسبوعية (13)", "id": "1ef6_xAktQ1Dfrc_IawKfh-k6N-5fZx0k", "k": "docx"}, {"t": "خطة أسبوعية (14)", "id": "1cs3C7iJsq3sZVZjzzhtoInRzb4zcOo35", "k": "pdf"}, {"t": "خطة أسبوعية (15)", "id": "1YRwWtIEwT0_D3tmP4y5xF84MbW83s-yM", "k": "pdf"}, {"t": "خطة أسبوعية (16)", "id": "1Ukk7IhzSLJRcXmxlQ0-idjKciPSTh8Vk", "k": "pdf"}, {"t": "خطة أسبوعية (17)", "id": "1Rvk5xEGxPzFKOaROnSAXf7pQwUghi1Jx", "k": "docx"}, {"t": "خطة أسبوعية (18)", "id": "1H0ONd9jegfQsLzm3mkDin7WqY9PxRsRy", "k": "pdf"}, {"t": "خطة أسبوعية (19)", "id": "1EvJd_vgxlsGySMkI-bORvz1wJNtjrSmB", "k": "pdf"}, {"t": "خطة أسبوعية (20)", "id": "19gt8v2i7vs1rju46f3eRNX5RwehEdqxC", "k": "docx"}, {"t": "نسخة الخطة الأسبوعية – الأسبوع الثالث عشر", "id": "1bNBe6RFGePDR8_hFOfKSyGIiI5YdcFGl", "k": "docx"}, {"t": "الأسبوع الثاني – كفايات لغوية ٢", "id": "1Rm6CMMUf_z7lN6gPqouKwk2YDbzzUaHs", "k": "docx"}], "tests": [{"t": "تحليل أثر تنويع الاستراتيجيات (1)", "id": "1zhJJ9ElXVyV0lgQfBoStv3Gt6mbj4SuI", "k": "pdf"}, {"t": "تقرير قياس الأثر (1)", "id": "1zEt7KnxJtDqwtwCtpuWXYynZFkawv3gu", "k": "pdf"}, {"t": "جدول تشخيص الطالبات", "id": "1tL0PrRSnRzmTILTvx3l47jyu-aJRVCx8", "k": "pdf"}, {"t": "تقرير تنوع أساليب التقويم (1)", "id": "1ccX_jkZx-SbpzrI4lSCqTvPyWeS6Y5tB", "k": "pdf"}, {"t": "تقرير تنوع أساليب التقويم (2)", "id": "1YfMVk6QR6xEAfjCpVu3RZnurgrs2irgC", "k": "pdf"}, {"t": "تقرير تشخيص الفجوات التعليمية (1)", "id": "1WEGHn4YWHGIO6C5cP3BysP7gea1hxmfH", "k": "pdf"}, {"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (1)", "id": "1QofK-Gr4_av_UDpMZiGiqBfhy4DqA0qg", "k": "pdf"}, {"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (2)", "id": "1L1OFg9tSzj-WGv-B4uq_Au-IVI1t8Mxs", "k": "pdf"}, {"t": "تحليل أثر تنويع الاستراتيجيات (2)", "id": "1HNykpRRd6NWJmA5gKEQmL7Iu3cKOWOiW", "k": "pdf"}, {"t": "تحليل نتائج الاختبار التشخيصي القبلي", "id": "1FOz5VJsrdjyAwjZ-tdPmOP4-qs9O_FXx", "k": "pdf"}, {"t": "تقرير تنوع أساليب التقويم (3)", "id": "19J0EFJNCMtfm-XfX4L6jVe1qrnGYox9X", "k": "pdf"}, {"t": "كشف رصد الدرجات (1)", "id": "1zeX1ScFNjdjY_NwpJs92eKFnddPANK9_", "k": "pdf"}, {"t": "نموذج اختبار", "id": "1nhFCSf3j17vZZ19XzoPmkxIU_RvOYgep", "k": "pdf"}, {"t": "تقرير قياس الأثر (2)", "id": "1lazd-I9QhgKqvleQPTqNpVW82DDo2VqX", "k": "pdf"}, {"t": "تقرير قياس الأثر (3)", "id": "1ghViXDlvFxTaDVw7NFcC1LRPUnbi5GsC", "k": "docx"}, {"t": "كشف رصد الدرجات (2)", "id": "1eMPclGJBuxZUehCPCBJ5BkRgFh3COcYU", "k": "pdf"}, {"t": "تقرير تشخيص الفجوات التعليمية (2)", "id": "1bZBzpbfvPrhdzfBnxAMt9V7r9ScxWScL", "k": "pdf"}, {"t": "تحليل النتائج بالرسوم البيانية", "id": "1C4hjJtneyyAy7E2zcJnGKCCg5hLgSfkN", "k": "pdf"}, {"t": "كشف رصد الدرجات (3)", "id": "18lnSkwOxluu_LmueUgl2Y4IUGqnFDy93", "k": "pdf"}], "curr": [{"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (1)", "id": "1yYRd1cyIvewetYVSaM5Qa95r8ClPCftf", "k": "pdf"}, {"t": "تقرير التغذية الراجعة", "id": "1vkcuo8hYA-6bP1keFVZCBLK5Jbb5Er4h", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (1)", "id": "1uetlAcvwGVyZ953bfsd4t5yNjvfOADIZ", "k": "pdf"}, {"t": "الجدول الزمني للتغذية الراجعة (1)", "id": "1ro3cT3Ur6FLl5vnP08dIzWJxTWIA889A", "k": "pdf"}, {"t": "خطة إثرائية (1)", "id": "1pbmtCRxEEnMRhug3yy3RXQbUih1B4fdf", "k": "pdf"}, {"t": "تقرير إعداد وتنفيذ خطة التعلم", "id": "1pF_-gJa89Pb0Sqt21QYp1IXsDHv-CxmR", "k": "pdf"}, {"t": "شواهد الحصة الإثرائية (1)", "id": "1lCbIAyLmLhaI_dxCyqO3zh1Bz3lMvB6u", "k": "pdf"}, {"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (2)", "id": "1fPj587OxaJw1scckqN7gI7VARnZLM2Dv", "k": "pdf"}, {"t": "تقرير البرامج الرقمية", "id": "1eYc6lbwBoedi9dqdGjAoQzSPFszTi0N0", "k": "pdf"}, {"t": "تقرير البرامج الرقمية العلاجية (1)", "id": "1cZx6RiALd2f9QOcCchICxvwO97vC-2u-", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (2)", "id": "1aRBjsd0s1-Kd6cJKKPSvhO_7g_QcxoUD", "k": "pdf"}, {"t": "شواهد الحصة الإثرائية (2)", "id": "1X0Rkrxj0s6TEiiYFMtaCeD2HCCd3QeLj", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (3)", "id": "1VvxYoq8tYclzFNNyzXcS_Ccp4EB7FN8q", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (4)", "id": "1U2FCckfCAmBKmxGvPVELNI1AX5UtWkiI", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية (1)", "id": "1SjO7mPfMi2zkaEQe4WCSQObdAJrqyrme", "k": "pdf"}, {"t": "تقرير تنفيذ مبادرة تعليمية", "id": "1SURnkGF45-0-yFthazYLJZTJhBATm8fU", "k": "pdf"}, {"t": "الجدول الزمني للتغذية الراجعة (2)", "id": "1STlGhu-p7VXN0tl52PmY8tFgFqaig83t", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية (2)", "id": "1PH-MAwA0H6jz53thS-JNGjDvgbkrnlwZ", "k": "docx"}, {"t": "خطة إثرائية (2)", "id": "1NOAw-9vkD-9cA5ZzFZlSh2y-oB9YTcJo", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (5)", "id": "1H0gdZHG6Cw4JWqY6iooZzXnFgZcabdOv", "k": "pdf"}, {"t": "تقرير البرامج الرقمية العلاجية (2)", "id": "1GuuYT1XUub5v-eRWK6w71266li_epM9O", "k": "pdf"}, {"t": "تقرير البرامج الرقمية العلاجية (3)", "id": "1E5adhPxzaC_Y3qv5eaGzue6Ik1si9d4t", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (6)", "id": "1Awy2pvmzY6Spl845btFrDvcY5Rln-Rxk", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية (3)", "id": "1Af9HhYrmTo2OqG9EkK2IPG5hskKgBuJu", "k": "pdf"}, {"t": "تقرير تهيئة البيئة التعليمية", "id": "1AUIGFrXmBjwTS0pFJUTcz3Ax0stGHS3T", "k": "pdf"}, {"t": "شواهد الحصة الإثرائية (3)", "id": "187ARD5jpOT3VatwgBNMfV-AcSoFCs4RB", "k": "pdf"}, {"t": "خطة علاجية", "id": "16vTyny38Ak48uJI6KogD7EFV05_USGJM", "k": "pdf"}, {"t": "تقرير متابعة أداء الطالبات", "id": "11Mr6gsKinK2rvAGYcrIiKbe1nQH1H8F8", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (7)", "id": "11Bz87dVpVM6UtYab-QgYXamW8F44qP6N", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات (8)", "id": "115A2kBzZmi5Vi59IHACej5d0lg2XwBLs", "k": "pdf"}, {"t": "خطة إثرائية (3)", "id": "10MaPgGG_7aC8u6HoHdkPbZd92xm9eo57", "k": "pdf"}, {"t": "تقرير نشاط صفي", "id": "1fg8qgiMBUIJ5nyv35QMtBSwKwQqGXqfW", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية (4)", "id": "1SpNjdeQ3R5P6Npk5Zs9dwL6hjxWZ4ogH", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية (5)", "id": "1JjXfSicAGhBZ_3wf6ct7E6TY3BhpUYJX", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية (6)", "id": "10riD3wsbi_eR8AYDPXAPzbcbwcZy8Aqg", "k": "pdf"}, {"t": "تقرير الأسبوع الثاني للقدرات (المفردة الشاذة)", "id": "1QmMM33nMlXFIjnyr5yjpATWhWa8n05QQ", "k": "pdf"}], "extra": [{"t": "تقرير تهيئة بيئة المتعلمات للمشاركة في الأنشطة", "id": "1xVj0wpMOdqgp7237MZx0ODSazWOZA-2v", "k": "pdf"}, {"t": "تقرير نشاط طلابي", "id": "1K0guLuBcNjciOLcZ8Rwr1PgrWzYo_r8R", "k": "pdf"}], "growth": [{"t": "تقرير جلسات مجتمعات التعلم المهنية (1)", "id": "1oKjHFznQbuTVpp_5c5jmWMsQPrrnce5I", "k": "pdf"}, {"t": "استمارة الزيارات التبادلية (1)", "id": "1o8-1BcHr-9-fbTsYBTVx5oY9xQk-tgOk", "k": "pdf"}, {"t": "استمارة الزيارات التبادلية (2)", "id": "1ZArgRoqBvBwN_2f8hXrroAqf-g-26FEm", "k": "pdf"}, {"t": "تقرير جلسات مجتمعات التعلم المهنية (2)", "id": "1Yjt3s5EMO5zB9HuTx3rraPHKyZpwxCjk", "k": "pdf"}, {"t": "استمارة الزيارات التبادلية (3)", "id": "1XBNfAvYkTVbFILYmU3Z4XqNLtLf1R7aY", "k": "pdf"}, {"t": "استمارة الزيارة الصفية (1)", "id": "1NOPB1K9IIAO_QAZTojdHo0JLLtisZET8", "k": "pdf"}, {"t": "استمارة الزيارة الصفية (2)", "id": "1nSMItLwz6_SUSywvjmWeNFqIz6Ls-X9s", "k": "pdf"}, {"t": "تقرير التفاعل مع مجتمع التعلم المهني", "id": "1lyNQXRobjqcNgSIxhhleXuLHV4R-DvD3", "k": "pdf"}, {"t": "استمارة متابعة", "id": "1kHwii3LcWo1Vq7dOO7Ob73wgSBp3YK_o", "k": "pdf"}, {"t": "استمارة الزيارة الصفية (3)", "id": "1aXKDaKrkIDFR5rJIFJErmFhfc60yDtUU", "k": "pdf"}, {"t": "استمارة الزيارة الصفية (4)", "id": "1YN4G_RFxMt3-YzLL4a5rkwJGIEKWyTmc", "k": "pdf"}, {"t": "استمارة الزيارة الصفية (5)", "id": "1P1WZ8hoAtsybtIGZaj_QVMU7gi2_2Cvx", "k": "pdf"}, {"t": "استمارة الزيارة الصفية (6)", "id": "1GJmjSRkwd2XktsoQxQ7VHl4IYtOrqaFO", "k": "pdf"}, {"t": "شهادة حضور: تعزيز المهارات الأساسية في اللغة العربية المستهدفة في PISA (9 ساعات)", "id": "1qBHTnx50imKc26oBqb4iiTEJZm9k7X6e", "k": "img"}, {"t": "شهادة حضور: مهارات التحدث والقراءة (6 ساعات)", "id": "1LOh-NUqZvJ7BEsY4mhaYKTPGSAXm2b5j", "k": "img"}, {"t": "شهادة حضور: برنامج تدريبي – المعهد الوطني للتطوير المهني التعليمي", "id": "1go2_opGaTRxI-GmRnKAEisQVrvpvGBun", "k": "img"}, {"t": "شهادة حضور: التقويم من أجل التعلم (6 ساعات)", "id": "1wcSvGhiWot8UOUfe5kjZtpEPnYH1uNei", "k": "img"}], "skills": [{"t": "مهارات مادة الكفايات اللغوية (1)", "id": "1lEvkssOtzm7p-xNjY7z8Rl_cyQ_d_q9L", "k": "pdf"}, {"t": "مصفوفة نواتج التعلم المستهدفة (1)", "id": "1kBvX36T5wY_IIDNjzU2PlkP1e5TanmCC", "k": "pdf"}, {"t": "مصفوفة نواتج التعلم المستهدفة (2)", "id": "1k0T-h0dII1xeZubwN_AZMpQln955CX6n", "k": "pdf"}, {"t": "مهارات مادة الكفايات اللغوية (2)", "id": "1Sv1jibT6QIMWoNjdSFXeKP9T1b4w2P7h", "k": "docx"}], "students": [{"t": "تقرير المشاريع الطلابية", "id": "1MJUeWLjFBULnAodVcaODaDbEqGvP41iV", "k": "pdf"}, {"t": "تقرير متابعة واجبات الطالبات", "id": "1KUDSHq4Cz0cFIFzNpfD_Ueh_zIr85FCc", "k": "pdf"}, {"t": "تقرير المشاريع الرقمية للطالبات", "id": "1Ijus9ZlIibfpsMt6qEI0fGsg8Q99Lz3b", "k": "pdf"}, {"t": "تقرير البحوث الرقمية للطالبات", "id": "1u_aKqc0kWe8qUSMNAnct-Z6FhKkRJOAW", "k": "pdf"}], "waiting": [{"t": "تقرير تنفيذ حصة انتظار", "id": "17Isqf8xTkEm_H2wJi4DA5alMHd_rVjNR", "k": "pdf"}, {"t": "تقرير حصة الاحتياط", "id": "1FJu-qFlwc4Ry2LlMKTzYKZf8tRSqAd7v", "k": "pdf"}, {"t": "تقرير تنفيذ حصة انتظار ٣", "id": "13Vlb9-yvh3IzsQD5kFTdKCe5fUyZBMli", "k": "docx"}], "dist": [{"t": "توزيع منهج الكفايات اللغوية ٢", "id": "11fG9dVAjLmMEjZNBUm2RiKfsA00lxDhr", "k": "pdf"}, {"t": "توزيع المنهج", "id": "1ytR3_tS1JuOG3Qhxy847zJSzv_E6Q1gH", "k": "pdf"}], "knowledge": [{"t": "بحث إجرائي: مشكلة المدود والهمزات في الإملاء لدى طالبات الصف الثاني الثانوي", "id": "1LYXFzkjglScytfeCpV359pmch-coJssQ", "k": "docx"}, {"t": "خطة البحث الإجرائي", "id": "12UqbyfCNsyp1YheLnrFhl6wkh0O1DPz5", "k": "docx"}], "cv": [{"t": "السيرة الذاتية", "id": "1qRzRUAUoPd9iVLG22IcoOutjOSQzUDYc", "k": "pdf"}, {"t": "السيرة الذاتية التفصيلية", "id": "1r1jCeoYC4nGQmxFCjZRzlyIdCsZHyPJy", "k": "pdf"}], "schedule": [{"t": "جدول الحصص", "id": "1fUtc86lnwJUHyRfVzGYaN0qetGhuT4gH", "k": "pdf"}]};
+const FILES = {
+"plans": [
+{
+"t": "خطة أسبوعية (1)",
+"id": "1zuML79CEd3KUzkUDxo6iGrty2QTfxo2H",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (2)",
+"id": "1y4I7NEdgzgMQes-JGPDeKyX8vPMVjiC-",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (3)",
+"id": "1mzsAzOT52JnChfN6PKK2eGAJIJJh3CQK",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (4)",
+"id": "1hmII1SkRqQ7gyRjke0xKtaNhVarNA-Pf",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (5)",
+"id": "1_rdRZa9nqZ13t0k3-IQrbkC2G1uTTYLj",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (6)",
+"id": "1Y7GQF6j4Aq707rP89QE21NseWLRE205b",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (7)",
+"id": "1X-E2wAutMA6YX7TfeYkXZEKVQeVRttAJ",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (8)",
+"id": "1G8Vq9G-wRogeZzGdtWc3ciWOqi82VfC5",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (9)",
+"id": "1u2mDXUPHCYaQ6y7grK3eQaYVDhKqN_pl",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (10)",
+"id": "1ovd4HQfUP-af2ER41ZbN7yBlDmrq4P7C",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (11)",
+"id": "1ojLw__50GLKpxPMuE8jzRYUXTrE4yhNl",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (12)",
+"id": "1jwuHL3mFrN4t9q1oinzcjlmPkJkbU2cE",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (13)",
+"id": "1ef6_xAktQ1Dfrc_IawKfh-k6N-5fZx0k",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (14)",
+"id": "1cs3C7iJsq3sZVZjzzhtoInRzb4zcOo35",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (15)",
+"id": "1YRwWtIEwT0_D3tmP4y5xF84MbW83s-yM",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (16)",
+"id": "1Ukk7IhzSLJRcXmxlQ0-idjKciPSTh8Vk",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (17)",
+"id": "1Rvk5xEGxPzFKOaROnSAXf7pQwUghi1Jx",
+"k": "docx"
+},
+{
+"t": "خطة أسبوعية (18)",
+"id": "1H0ONd9jegfQsLzm3mkDin7WqY9PxRsRy",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (19)",
+"id": "1EvJd_vgxlsGySMkI-bORvz1wJNtjrSmB",
+"k": "pdf"
+},
+{
+"t": "خطة أسبوعية (20)",
+"id": "19gt8v2i7vs1rju46f3eRNX5RwehEdqxC",
+"k": "docx"
+},
+{
+"t": "نسخة الخطة الأسبوعية – الأسبوع الثالث عشر",
+"id": "1bNBe6RFGePDR8_hFOfKSyGIiI5YdcFGl",
+"k": "docx"
+},
+{
+"t": "الأسبوع الثاني – كفايات لغوية ٢",
+"id": "1Rm6CMMUf_z7lN6gPqouKwk2YDbzzUaHs",
+"k": "docx"
+}
+],
+"tests": [
+{
+"t": "تحليل أثر تنويع الاستراتيجيات (1)",
+"id": "1zhJJ9ElXVyV0lgQfBoStv3Gt6mbj4SuI",
+"k": "pdf"
+},
+{
+"t": "تقرير قياس الأثر (1)",
+"id": "1zEt7KnxJtDqwtwCtpuWXYynZFkawv3gu",
+"k": "pdf"
+},
+{
+"t": "جدول تشخيص الطالبات",
+"id": "1tL0PrRSnRzmTILTvx3l47jyu-aJRVCx8",
+"k": "pdf"
+},
+{
+"t": "تقرير تنوع أساليب التقويم (1)",
+"id": "1ccX_jkZx-SbpzrI4lSCqTvPyWeS6Y5tB",
+"k": "pdf"
+},
+{
+"t": "تقرير تنوع أساليب التقويم (2)",
+"id": "1YfMVk6QR6xEAfjCpVu3RZnurgrs2irgC",
+"k": "pdf"
+},
+{
+"t": "تقرير تشخيص الفجوات التعليمية (1)",
+"id": "1WEGHn4YWHGIO6C5cP3BysP7gea1hxmfH",
+"k": "pdf"
+},
+{
+"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (1)",
+"id": "1QofK-Gr4_av_UDpMZiGiqBfhy4DqA0qg",
+"k": "pdf"
+},
+{
+"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (2)",
+"id": "1L1OFg9tSzj-WGv-B4uq_Au-IVI1t8Mxs",
+"k": "pdf"
+},
+{
+"t": "تحليل أثر تنويع الاستراتيجيات (2)",
+"id": "1HNykpRRd6NWJmA5gKEQmL7Iu3cKOWOiW",
+"k": "pdf"
+},
+{
+"t": "تحليل نتائج الاختبار التشخيصي القبلي",
+"id": "1FOz5VJsrdjyAwjZ-tdPmOP4-qs9O_FXx",
+"k": "pdf"
+},
+{
+"t": "تقرير تنوع أساليب التقويم (3)",
+"id": "19J0EFJNCMtfm-XfX4L6jVe1qrnGYox9X",
+"k": "pdf"
+},
+{
+"t": "كشف رصد الدرجات (1)",
+"id": "1zeX1ScFNjdjY_NwpJs92eKFnddPANK9_",
+"k": "pdf"
+},
+{
+"t": "نموذج اختبار",
+"id": "1nhFCSf3j17vZZ19XzoPmkxIU_RvOYgep",
+"k": "pdf"
+},
+{
+"t": "تقرير قياس الأثر (2)",
+"id": "1lazd-I9QhgKqvleQPTqNpVW82DDo2VqX",
+"k": "pdf"
+},
+{
+"t": "تقرير قياس الأثر (3)",
+"id": "1ghViXDlvFxTaDVw7NFcC1LRPUnbi5GsC",
+"k": "docx"
+},
+{
+"t": "كشف رصد الدرجات (2)",
+"id": "1eMPclGJBuxZUehCPCBJ5BkRgFh3COcYU",
+"k": "pdf"
+},
+{
+"t": "تقرير تشخيص الفجوات التعليمية (2)",
+"id": "1bZBzpbfvPrhdzfBnxAMt9V7r9ScxWScL",
+"k": "pdf"
+},
+{
+"t": "تحليل النتائج بالرسوم البيانية",
+"id": "1C4hjJtneyyAy7E2zcJnGKCCg5hLgSfkN",
+"k": "pdf"
+},
+{
+"t": "كشف رصد الدرجات (3)",
+"id": "18lnSkwOxluu_LmueUgl2Y4IUGqnFDy93",
+"k": "pdf"
+}
+],
+"curr": [
+{
+"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (1)",
+"id": "1yYRd1cyIvewetYVSaM5Qa95r8ClPCftf",
+"k": "pdf"
+},
+{
+"t": "تقرير التغذية الراجعة",
+"id": "1vkcuo8hYA-6bP1keFVZCBLK5Jbb5Er4h",
+"k": "pdf"
+},
+{
+"t": "الجدول الزمني للتغذية الراجعة (1)",
+"id": "1ro3cT3Ur6FLl5vnP08dIzWJxTWIA889A",
+"k": "pdf"
+},
+{
+"t": "تقرير إعداد وتنفيذ خطة التعلم",
+"id": "1pF_-gJa89Pb0Sqt21QYp1IXsDHv-CxmR",
+"k": "pdf"
+},
+{
+"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (2)",
+"id": "1fPj587OxaJw1scckqN7gI7VARnZLM2Dv",
+"k": "pdf"
+},
+{
+"t": "تقرير البرامج الرقمية",
+"id": "1eYc6lbwBoedi9dqdGjAoQzSPFszTi0N0",
+"k": "pdf"
+},
+{
+"t": "تقرير البرامج الرقمية العلاجية (1)",
+"id": "1cZx6RiALd2f9QOcCchICxvwO97vC-2u-",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (1)",
+"id": "1SjO7mPfMi2zkaEQe4WCSQObdAJrqyrme",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ مبادرة تعليمية",
+"id": "1SURnkGF45-0-yFthazYLJZTJhBATm8fU",
+"k": "pdf"
+},
+{
+"t": "الجدول الزمني للتغذية الراجعة (2)",
+"id": "1STlGhu-p7VXN0tl52PmY8tFgFqaig83t",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (2)",
+"id": "1PH-MAwA0H6jz53thS-JNGjDvgbkrnlwZ",
+"k": "docx"
+},
+{
+"t": "تقرير البرامج الرقمية العلاجية (2)",
+"id": "1GuuYT1XUub5v-eRWK6w71266li_epM9O",
+"k": "pdf"
+},
+{
+"t": "تقرير البرامج الرقمية العلاجية (3)",
+"id": "1E5adhPxzaC_Y3qv5eaGzue6Ik1si9d4t",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (3)",
+"id": "1Af9HhYrmTo2OqG9EkK2IPG5hskKgBuJu",
+"k": "pdf"
+},
+{
+"t": "تقرير تهيئة البيئة التعليمية",
+"id": "1AUIGFrXmBjwTS0pFJUTcz3Ax0stGHS3T",
+"k": "pdf"
+},
+{
+"t": "خطة علاجية",
+"id": "16vTyny38Ak48uJI6KogD7EFV05_USGJM",
+"k": "pdf"
+},
+{
+"t": "تقرير متابعة أداء الطالبات",
+"id": "11Mr6gsKinK2rvAGYcrIiKbe1nQH1H8F8",
+"k": "pdf"
+},
+{
+"t": "تقرير نشاط صفي",
+"id": "1fg8qgiMBUIJ5nyv35QMtBSwKwQqGXqfW",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (4)",
+"id": "1SpNjdeQ3R5P6Npk5Zs9dwL6hjxWZ4ogH",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (5)",
+"id": "1JjXfSicAGhBZ_3wf6ct7E6TY3BhpUYJX",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ استراتيجية تعليمية (6)",
+"id": "10riD3wsbi_eR8AYDPXAPzbcbwcZy8Aqg",
+"k": "pdf"
+}
+],
+"extra": [
+{
+"t": "تقرير تهيئة بيئة المتعلمات للمشاركة في الأنشطة",
+"id": "1xVj0wpMOdqgp7237MZx0ODSazWOZA-2v",
+"k": "pdf"
+},
+{
+"t": "تقرير نشاط طلابي",
+"id": "1K0guLuBcNjciOLcZ8Rwr1PgrWzYo_r8R",
+"k": "pdf"
+}
+],
+"qudrat": [
+{
+"t": "تقرير تنفيذ حصة القدرات (1)",
+"id": "1uetlAcvwGVyZ953bfsd4t5yNjvfOADIZ",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (2)",
+"id": "1aRBjsd0s1-Kd6cJKKPSvhO_7g_QcxoUD",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (3)",
+"id": "1VvxYoq8tYclzFNNyzXcS_Ccp4EB7FN8q",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (4)",
+"id": "1U2FCckfCAmBKmxGvPVELNI1AX5UtWkiI",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (5)",
+"id": "1H0gdZHG6Cw4JWqY6iooZzXnFgZcabdOv",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (6)",
+"id": "1Awy2pvmzY6Spl845btFrDvcY5Rln-Rxk",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (7)",
+"id": "11Bz87dVpVM6UtYab-QgYXamW8F44qP6N",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة القدرات (8)",
+"id": "115A2kBzZmi5Vi59IHACej5d0lg2XwBLs",
+"k": "pdf"
+},
+{
+"t": "تقرير الأسبوع الثاني للقدرات (المفردة الشاذة)",
+"id": "1QmMM33nMlXFIjnyr5yjpATWhWa8n05QQ",
+"k": "pdf"
+}
+],
+"enrich": [
+{
+"t": "خطة إثرائية (1)",
+"id": "1pbmtCRxEEnMRhug3yy3RXQbUih1B4fdf",
+"k": "pdf"
+},
+{
+"t": "شواهد الحصة الإثرائية (1)",
+"id": "1lCbIAyLmLhaI_dxCyqO3zh1Bz3lMvB6u",
+"k": "pdf"
+},
+{
+"t": "شواهد الحصة الإثرائية (2)",
+"id": "1X0Rkrxj0s6TEiiYFMtaCeD2HCCd3QeLj",
+"k": "pdf"
+},
+{
+"t": "خطة إثرائية (2)",
+"id": "1NOAw-9vkD-9cA5ZzFZlSh2y-oB9YTcJo",
+"k": "pdf"
+},
+{
+"t": "شواهد الحصة الإثرائية (3)",
+"id": "187ARD5jpOT3VatwgBNMfV-AcSoFCs4RB",
+"k": "pdf"
+},
+{
+"t": "خطة إثرائية (3)",
+"id": "10MaPgGG_7aC8u6HoHdkPbZd92xm9eo57",
+"k": "pdf"
+}
+],
+"growth": [
+{
+"t": "تقرير جلسات مجتمعات التعلم المهنية (1)",
+"id": "1oKjHFznQbuTVpp_5c5jmWMsQPrrnce5I",
+"k": "pdf"
+},
+{
+"t": "تقرير جلسات مجتمعات التعلم المهنية (2)",
+"id": "1Yjt3s5EMO5zB9HuTx3rraPHKyZpwxCjk",
+"k": "pdf"
+},
+{
+"t": "تقرير التفاعل مع مجتمع التعلم المهني",
+"id": "1lyNQXRobjqcNgSIxhhleXuLHV4R-DvD3",
+"k": "pdf"
+},
+{
+"t": "استمارة متابعة",
+"id": "1kHwii3LcWo1Vq7dOO7Ob73wgSBp3YK_o",
+"k": "pdf"
+},
+{
+"t": "شهادة حضور: تعزيز المهارات الأساسية في اللغة العربية المستهدفة في PISA (9 ساعات)",
+"id": "1qBHTnx50imKc26oBqb4iiTEJZm9k7X6e",
+"k": "img"
+},
+{
+"t": "شهادة حضور: مهارات التحدث والقراءة (6 ساعات)",
+"id": "1LOh-NUqZvJ7BEsY4mhaYKTPGSAXm2b5j",
+"k": "img"
+},
+{
+"t": "شهادة حضور: برنامج تدريبي – المعهد الوطني للتطوير المهني التعليمي",
+"id": "1go2_opGaTRxI-GmRnKAEisQVrvpvGBun",
+"k": "img"
+},
+{
+"t": "شهادة حضور: التقويم من أجل التعلم (6 ساعات)",
+"id": "1wcSvGhiWot8UOUfe5kjZtpEPnYH1uNei",
+"k": "img"
+}
+],
+"visits": [
+{
+"t": "استمارة الزيارات التبادلية (1)",
+"id": "1o8-1BcHr-9-fbTsYBTVx5oY9xQk-tgOk",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارات التبادلية (2)",
+"id": "1ZArgRoqBvBwN_2f8hXrroAqf-g-26FEm",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارات التبادلية (3)",
+"id": "1XBNfAvYkTVbFILYmU3Z4XqNLtLf1R7aY",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (1)",
+"id": "1NOPB1K9IIAO_QAZTojdHo0JLLtisZET8",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (2)",
+"id": "1nSMItLwz6_SUSywvjmWeNFqIz6Ls-X9s",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (3)",
+"id": "1aXKDaKrkIDFR5rJIFJErmFhfc60yDtUU",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (4)",
+"id": "1YN4G_RFxMt3-YzLL4a5rkwJGIEKWyTmc",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (5)",
+"id": "1P1WZ8hoAtsybtIGZaj_QVMU7gi2_2Cvx",
+"k": "pdf"
+},
+{
+"t": "استمارة الزيارة الصفية (6)",
+"id": "1GJmjSRkwd2XktsoQxQ7VHl4IYtOrqaFO",
+"k": "pdf"
+}
+],
+"skills": [
+{
+"t": "مهارات مادة الكفايات اللغوية (1)",
+"id": "1lEvkssOtzm7p-xNjY7z8Rl_cyQ_d_q9L",
+"k": "pdf"
+},
+{
+"t": "مصفوفة نواتج التعلم المستهدفة (1)",
+"id": "1kBvX36T5wY_IIDNjzU2PlkP1e5TanmCC",
+"k": "pdf"
+},
+{
+"t": "مصفوفة نواتج التعلم المستهدفة (2)",
+"id": "1k0T-h0dII1xeZubwN_AZMpQln955CX6n",
+"k": "pdf"
+},
+{
+"t": "مهارات مادة الكفايات اللغوية (2)",
+"id": "1Sv1jibT6QIMWoNjdSFXeKP9T1b4w2P7h",
+"k": "docx"
+}
+],
+"students": [
+{
+"t": "تقرير المشاريع الطلابية",
+"id": "1MJUeWLjFBULnAodVcaODaDbEqGvP41iV",
+"k": "pdf"
+},
+{
+"t": "تقرير متابعة واجبات الطالبات",
+"id": "1KUDSHq4Cz0cFIFzNpfD_Ueh_zIr85FCc",
+"k": "pdf"
+},
+{
+"t": "تقرير المشاريع الرقمية للطالبات",
+"id": "1Ijus9ZlIibfpsMt6qEI0fGsg8Q99Lz3b",
+"k": "pdf"
+},
+{
+"t": "تقرير البحوث الرقمية للطالبات",
+"id": "1u_aKqc0kWe8qUSMNAnct-Z6FhKkRJOAW",
+"k": "pdf"
+}
+],
+"waiting": [
+{
+"t": "تقرير تنفيذ حصة انتظار",
+"id": "17Isqf8xTkEm_H2wJi4DA5alMHd_rVjNR",
+"k": "pdf"
+},
+{
+"t": "تقرير حصة الاحتياط",
+"id": "1FJu-qFlwc4Ry2LlMKTzYKZf8tRSqAd7v",
+"k": "pdf"
+},
+{
+"t": "تقرير تنفيذ حصة انتظار ٣",
+"id": "13Vlb9-yvh3IzsQD5kFTdKCe5fUyZBMli",
+"k": "docx"
+}
+],
+"dist": [
+{
+"t": "توزيع منهج الكفايات اللغوية ٢",
+"id": "11fG9dVAjLmMEjZNBUm2RiKfsA00lxDhr",
+"k": "pdf"
+},
+{
+"t": "توزيع المنهج",
+"id": "1ytR3_tS1JuOG3Qhxy847zJSzv_E6Q1gH",
+"k": "pdf"
+}
+],
+"knowledge": [
+{
+"t": "بحث إجرائي: مشكلة المدود والهمزات في الإملاء لدى طالبات الصف الثاني الثانوي",
+"id": "1LYXFzkjglScytfeCpV359pmch-coJssQ",
+"k": "docx"
+},
+{
+"t": "خطة البحث الإجرائي",
+"id": "12UqbyfCNsyp1YheLnrFhl6wkh0O1DPz5",
+"k": "docx"
+}
+],
+"vision": [
+{
+"t": "رؤية ورسالة مدارس العصر النموذجية",
+"id": "1_vS8XT3B28YABdjoCd8_QyQJRQeYqpOt",
+"k": "pdf"
+}
+],
+"cv": [
+{
+"t": "السيرة الذاتية",
+"id": "1qRzRUAUoPd9iVLG22IcoOutjOSQzUDYc",
+"k": "pdf"
+},
+{
+"t": "السيرة الذاتية التفصيلية",
+"id": "1r1jCeoYC4nGQmxFCjZRzlyIdCsZHyPJy",
+"k": "pdf"
+}
+],
+"schedule": [
+{
+"t": "جدول الحصص",
+"id": "1fUtc86lnwJUHyRfVzGYaN0qetGhuT4gH",
+"k": "pdf"
+}
+]
+};
 const S = [
  ['home','الرئيسية',null],
  ['cv','السيرة الذاتية','المؤهل والخبرات والمهارات المهنية.'],
- ['vision','رؤية ورسالة المدارس','الرؤية والرسالة التي يسير عليها العمل التعليمي.'],
+ ['vision','رؤية ورسالة المدارس','رؤية ورسالة مدارس العصر النموذجية بتبوك.'],
  ['intro','مقدمة ملف الإنجاز',null],
  ['goals','أهداف ملف الإنجاز',null],
  ['edugoals','أهداف التعليم بالمملكة العربية السعودية',null],
  ['charter','ميثاق مهنة التعليم وأخلاقيات المهنة',null],
- ['growth','النمو المهني والدورات','الدورات وشهادات الحضور، والزيارات الصفية والتبادلية، ومجتمعات التعلم المهنية.'],
+ ['growth','النمو المهني والدورات','الدورات وشهادات الحضور، ومجتمعات التعلم المهنية.'],
+ ['visits','الزيارات الصفية','استمارات الزيارات الصفية والزيارات التبادلية.'],
  ['thanks','شهادات الشكر','شهادات الشكر والتقدير.'],
  ['knowledge','الإنتاج المعرفي','البحوث الإجرائية والإنتاج العلمي للمعلمة.'],
- ['curr','الأنشطة المنهجية','تقارير تنفيذ الاستراتيجيات، والخطط العلاجية والإثرائية، وحصص القدرات، والبرامج الرقمية، والتغذية الراجعة.'],
+ ['curr','الأنشطة المنهجية','تقارير تنفيذ الاستراتيجيات، والخطط العلاجية، والبرامج الرقمية، والتغذية الراجعة.'],
+ ['qudrat','حصص القدرات','تقارير تنفيذ حصص القدرات (الجزء اللفظي).'],
+ ['enrich','الخطط الإثرائية','الخطط الإثرائية وشواهد تنفيذ الحصص الإثرائية.'],
  ['extra','الأنشطة اللامنهجية','مشاركات الطالبات في الأنشطة والفعاليات.'],
- ['calendar','التقويم الدراسي','التقويم الدراسي للعام 1448هـ.'],
+ ['calendar','التقويم الدراسي','التقويم الدراسي للعام 1448 / 1449هـ – 2026 / 2027م.'],
  ['schedule','الجدول الدراسي','جدول حصص المعلمة.'],
  ['subjgoals','أهداف المادة',null],
  ['skills','مهارات المادة','مهارات الكفايات اللغوية ومصفوفة نواتج التعلم المستهدفة.'],
- ['dist','توزيع المناهج','توزيع المنهج والخطط الأسبوعية.'],
+ ['dist','توزيع المناهج','توزيع منهج الكفايات اللغوية.'],
+ ['plans','الخطط الأسبوعية','الخطط الأسبوعية لمادة الكفايات اللغوية.'],
  ['ppt','عروض البوربوينت','العروض التقديمية للدروس.'],
  ['worksheets','أوراق العمل','أوراق العمل والأنشطة التطبيقية.'],
  ['tests','الاختبارات وتحليل النتائج','التشخيص، وتحليل النتائج، وقياس الأثر، وتنوع أساليب التقويم، وكشوف الرصد.'],
@@ -156,11 +791,25 @@ const S = [
  ['students','أعمال الطلاب','مشاريع الطالبات وبحوثهن وواجباتهن.'],
  ['conclusion','الخاتمة',null]
 ];
+const IC = {"home": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> </svg>", "cv": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 10h2\" /> <path d=\"M16 14h2\" /> <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" /> <circle cx=\"9\" cy=\"11\" r=\"2\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "vision": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> </svg>", "intro": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /> </svg>", "goals": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg>", "edugoals": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" /> </svg>", "charter": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"M7 21h10\" /> <path d=\"M12 3v18\" /> <path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" /> </svg>", "growth": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" /> </svg>", "visits": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> </svg>", "thanks": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" /> </svg>", "knowledge": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" /> </svg>", "curr": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" /> </svg>", "qudrat": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" /> <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" /> <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M19.967 17.484A4 4 0 0 1 18 18\" /> </svg>", "enrich": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" /> </svg>", "extra": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" /> </svg>", "calendar": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" /> </svg>", "schedule": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" /> </svg>", "subjgoals": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" /> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" /> </svg>", "skills": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" /> </svg>", "dist": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" /> </svg>", "plans": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" /> </svg>", "ppt": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z\" /> <path d=\"M12 17v4\" /> <path d=\"M8 21h8\" /> <rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "worksheets": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2\" /> <path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /> <path d=\"M8 18h1\" /> </svg>", "tests": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" /> </svg>", "waiting": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" /> </svg>", "students": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /> </svg>", "conclusion": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.801 10A10 10 0 1 1 17 3.335\" /> <path d=\"m9 11 3 3L22 4\" /> </svg>"};
 const TXT = {
  cv:`<div class="txt"><div class="cards"><div><b>التخصص والمؤهل</b>بكالوريوس لغة عربية</div><div><b>الخبرة</b>خبرة تسع سنوات في مجال التدريس في مختلف المراحل</div><div><b>شهادة مهنية</b>مدرب معتمد (TOT)</div></div>
 <h3>الخبرات المهنية</h3><ul><li>معلمة لغة عربية في مدارس طلائع الغد لمدة أربع سنوات وترم.</li><li>معلمة لغة عربية في مدارس علماء الغد لمدة عامين.</li><li>معلمة لغة عربية في مدارس العلم والإيمان لمدة عامين.</li><li>معلمة في مدارس سما العالمية لمدة عام.</li><li>معلمة لغة عربية في مدارس رياض الصالحين لمدة عام ونصف.</li><li>مديرة روضة السلام الأهلية لمدة عام.</li></ul>
 <h3>المهارات</h3><ul><li>الذكاء الاجتماعي والقدرة على التعامل مع الآخرين.</li><li>حب العمل والمبادرة، وتقبّل التوجيهات والسعي المستمر للتطوير.</li><li>مهارات إدارة المواقف، والالتزام بالوقت والدقة في المواعيد.</li><li>الإبداع والابتكار في العمل.</li></ul></div>`,
- vision:`<div class="txt"><h3>الرؤية</h3><p>بيئة تعليمية محفزة تُخرّج متعلمات معتزات بدينهن ولغتهن، منتميات لوطنهن، قادرات على التفكير والإبداع والمنافسة.</p><h3>الرسالة</h3><p>تقديم تعليم نوعي يرتكز على المتعلمة، ويوظف الاستراتيجيات الحديثة والتقنية، ويبني الشراكة مع الأسرة والمجتمع، تحقيقًا لمستهدفات رؤية المملكة 2030.</p></div>`,
+ vision:`<div class="txt vis"><div class="vbox"><h3>الرؤية</h3><p>إعداد جيل متميز بفكر متطور لمستقبل يخدم دينه ووطنه</p></div><div class="vbox"><h3>الرسالة</h3><p>تطبيق معايير الاعتماد المدرسي من خلال تثقيف المجتمع التعليمي المحلي بمعايير الاعتماد وصولًا إلى بيئة تعليمية جاذبة تحسن من مستوى المخرجات تربويًا وتعليميًا</p></div><div class="vbox"><h3>الهدف العام</h3><p>التوصل إلى بيئة تربوية حضارية مناسبة لتحقيق الأهداف المنشودة وفق السياسة التعليمية للمملكة</p></div></div>`,
+ calendar:`<div class="txt"><div class="calwrap"><table class="cal"><thead><tr><th>البيان</th><th>الهجري</th><th>الميلادي</th></tr></thead><tbody>
+<tr><td>عودة الهيئة الإدارية والمشرفين التربويين في جميع المراحل الدراسية</td><td>28/2/1448هـ</td><td>11/8/2026م</td></tr>
+<tr><td>عودة المعلمين الممارسين للتدريس في جميع المراحل الدراسية</td><td>3/3/1448هـ</td><td>16/8/2026م</td></tr>
+<tr class="st"><td>بداية العام الدراسي</td><td>10/3/1448هـ</td><td>23/8/2026م</td></tr>
+<tr class="hol"><td>إجازة اليوم الوطني</td><td>من 12/4 إلى 15/4/1448هـ</td><td>من 23/9 إلى 26/9/2026م</td></tr>
+<tr class="hol"><td>إجازة الخريف</td><td>من 10/6 إلى 18/6/1448هـ</td><td>من 20/11 إلى 28/11/2026م</td></tr>
+<tr class="hol"><td>إجازة منتصف العام الدراسي</td><td>من 30/7 إلى 8/8/1448هـ</td><td>من 8/1 إلى 16/1/2027م</td></tr>
+<tr class="hol"><td>إجازة يوم التأسيس</td><td>من 12/9 إلى 15/9/1448هـ</td><td>من 19/2 إلى 22/2/2027م</td></tr>
+<tr class="hol"><td>إجازة عيد الفطر</td><td>من 19/9 إلى 5/10/1448هـ</td><td>من 26/2 إلى 13/3/2027م</td></tr>
+<tr class="hol"><td>إجازة عيد الأضحى</td><td>من 1/12 إلى 16/12/1448هـ</td><td>من 7/5 إلى 22/5/2027م</td></tr>
+<tr class="end"><td>بداية إجازة نهاية العام الدراسي</td><td>19/1/1449هـ</td><td>26/6/2027م</td></tr>
+<tr class="st"><td>بداية العام الدراسي 1449 – 1450هـ</td><td>20/3/1449هـ</td><td>22/8/2027م</td></tr>
+</tbody></table></div><p class="src">المصدر: التقويم الدراسي المعتمد من وزارة التعليم للعام 1448 / 1449هـ.</p></div>`,
  intro:`<div class="txt"><p>الحمد لله والصلاة والسلام على رسول الله، وبعد:</p><p>يضم هذا الملف خلاصة ما قدمته خلال العام الدراسي 1448هـ في تدريس اللغة العربية (الكفايات اللغوية والقدرات اللفظية) لطالبات الصف الثاني الثانوي؛ من تخطيط وتنفيذ وتقويم، وأنشطة منهجية ولامنهجية، وبرامج علاجية وإثرائية، ونمو مهني مستمر.</p><p>وقد حرصت على أن يكون الملف إلكترونيًا منظمًا، يسهل الرجوع إليه ويعكس الممارسات المهنية بالشواهد، سائلةً الله أن يكون عملًا نافعًا خالصًا لوجهه الكريم.</p></div>`,
  goals:`<div class="txt"><ul><li>توثيق الممارسات المهنية والأعمال المنجزة خلال العام الدراسي بالشواهد.</li><li>متابعة النمو المهني وتحديد جوانب القوة وفرص التحسين.</li><li>إبراز أثر الاستراتيجيات والبرامج المنفذة على تعلم الطالبات.</li><li>تيسير الاطلاع على أعمال المعلمة لإدارة المدرسة والمشرفة التربوية.</li><li>تبادل الخبرات والممارسات الناجحة مع الزميلات.</li></ul></div>`,
  edugoals:`<div class="txt"><ul><li>غرس العقيدة الإسلامية الصحيحة والقيم والأخلاق الفاضلة في نفوس المتعلمين.</li><li>تعزيز الانتماء الوطني والاعتزاز بالهوية واللغة العربية.</li><li>تنمية مهارات التفكير الناقد والإبداعي وحل المشكلات.</li><li>إكساب المتعلمين المعارف والمهارات التي تؤهلهم للحياة وسوق العمل.</li><li>تنمية مهارات التعلم الذاتي والتعلم مدى الحياة وتوظيف التقنية.</li><li>بناء شخصية متوازنة قادرة على الإسهام في تنمية المجتمع وتحقيق رؤية المملكة 2030.</li></ul></div>`,
@@ -172,8 +821,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt = k => (FILES[k]||[]).length;
 const total = Object.values(FILES).reduce((a,b)=>a+b.length,0);
-$('stats').innerHTML = [[total,'شاهدًا وملفًا'],[22,'بندًا في الملف'],[cnt('growth'),'شاهد نمو مهني'],[cnt('curr')+cnt('tests'),'تقرير منهجي وتحليل']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-$('side').innerHTML = S.map(([k,t],i)=>`<a href="#${k}" data-k="${k}"><span>${i?`<span class="n">${i}</span>`:''}${t}</span>${cnt(k)?`<small>${cnt(k)}</small>`:''}</a>`).join('');
+$('stats').innerHTML = [[total,'شاهدًا وملفًا'],[S.length-1,'بندًا في الملف'],[cnt('growth')+cnt('visits'),'شاهد نمو مهني'],[cnt('curr')+cnt('qudrat')+cnt('enrich')+cnt('tests'),'تقرير منهجي وتحليل']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('side').innerHTML = S.map(([k,t],i)=>`<a href="#${k}" data-k="${k}"><span class="lbl">${IC[k]||''}<span>${i?`<span class="n">${i}</span>`:''}${t}</span></span>${cnt(k)?`<small>${cnt(k)}</small>`:''}</a>`).join('');
 const kindLbl = {pdf:'PDF',docx:'Word',img:'صورة'}, kindIco={pdf:'📄',docx:'📝',img:'🖼️'};
 const card = f => `<button class="f" data-id="${esc(f.id)}" data-t="${esc(f.t)}"><div class="th">${kindIco[f.k]||'📄'}<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w400" onerror="this.remove()"></div><div class="bd"><span class="kd">${kindLbl[f.k]||'ملف'}</span><b>${esc(f.t)}</b></div></button>`;
 function groups(list){ const g=new Map(); list.forEach(f=>{const b=f.t.replace(/ \(\d+\)$/,''); if(!g.has(b)) g.set(b,[]); g.get(b).push(f)}); return g; }
@@ -183,12 +832,11 @@ function render(k){
   $('mTitle').textContent = title;
   let h='';
   if(key==='home'){
-    h = `<h2>مرحبًا بكم في ملف إنجازي</h2><p class="lead">اختر أي بند من القائمة لاستعراض محتواه وشواهده. يمكن معاينة جميع الملفات داخل الموقع مباشرة.</p><div class="home-grid">${S.slice(1).map(([kk,t],j)=>`<a href="#${kk}"><span class="n">البند ${j+1}</span><b>${t}</b><span>${cnt(kk)?cnt(kk)+' ملف':(TXT[kk]?'محتوى نصي':'—')}</span></a>`).join('')}</div>`;
+    h = `<h2>مرحبًا بكم في ملف إنجازي</h2><p class="lead">اختر أي بند من القائمة لاستعراض محتواه وشواهده. يمكن معاينة جميع الملفات داخل الموقع مباشرة.</p><div class="home-grid">${S.slice(1).map(([kk,t],j)=>`<a href="#${kk}"><span class="hi">${IC[kk]||''}</span><span class="n">البند ${j+1}</span><b>${t}</b><span>${cnt(kk)?cnt(kk)+' ملف':(TXT[kk]?'محتوى نصي':'—')}</span></a>`).join('')}</div>`;
   } else {
-    h = `<h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${TXT[key]||''}`;
+    h = `<h2 class="ht"><span class="hi">${IC[key]||''}</span>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${TXT[key]||''}`;
     const list = FILES[key]||[];
-    if(key==='dist'){ const plans=FILES.plans||[]; h += `<div class="grp">توزيع المنهج <small>${list.length}</small></div><div class="files">${list.map(card).join('')}</div><div class="grp">الخطط الأسبوعية <small>${plans.length}</small></div><div class="files">${plans.map(card).join('')}</div>`; }
-    else if(list.length){ const g=groups(list); if(g.size>1 && list.length>6){ g.forEach((fs,b)=>{ h+=`<div class="grp">${esc(b)} <small>${fs.length}</small></div><div class="files">${fs.map(card).join('')}</div>`; }); } else h += `<div class="files">${list.map(card).join('')}</div>`; }
+    if(list.length){ const g=groups(list); if(g.size>1 && list.length>6){ g.forEach((fs,b)=>{ h+=`<div class="grp">${esc(b)} <small>${fs.length}</small></div><div class="files">${fs.map(card).join('')}</div>`; }); } else h += `<div class="files">${list.map(card).join('')}</div>`; }
     else if(!TXT[key]) h += `<div class="empty">لا توجد ملفات مرفوعة لهذا البند حاليًا.</div>`;
     const p=S[i-1], n=S[i+1];
     h += `<div class="pager">${p?`<a href="#${p[0]}"><small>السابق</small>${p[1]}</a>`:''}${n?`<a class="nx" href="#${n[0]}"><small>التالي</small>${n[1]}</a>`:''}</div>`;
