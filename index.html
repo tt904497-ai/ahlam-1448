@@ -200,7 +200,7 @@ const kindIco = {canva:'🎨',pdf:'📄',docx:'📝',img:'🖼️',xlsx:'📊',p
 const thumb = f => f.th ? f.th : (f.src && f.k==='img') ? f.src : (f.src||f.k==='canva') ? '' : f.k==='yt' ? `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`
   : (f.k==='folder'||f.k==='link') ? '' : `https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w400`;
 const card = f => `<button class="f" data-id="${esc(f.id||'')}" data-k="${esc(f.k)}" data-u="${esc(f.u||'')}" data-src="${esc(f.src||'')}" data-t="${esc(f.t)}"><div class="th">${kindIco[f.k]||'📄'}${thumb(f)?`<img loading="lazy" alt="" src="${thumb(f)}" onerror="this.remove()">`:''}</div><div class="bd"><span class="kd">${kindLbl[f.k]||'ملف'}</span><b>${esc(f.t)}</b></div></button>`;
-function numbered(list){ const c={},n={}; list.forEach(f=>c[f.t]=(c[f.t]||0)+1); return list.map(f=>c[f.t]>1?{...f,t:`${f.t} (${n[f.t]=(n[f.t]||0)+1})`}:f); }
+function numbered(list){ const c={},n={},K=f=>(f.g||'')+'|'+f.t; list.forEach(f=>c[K(f)]=(c[K(f)]||0)+1); return list.map(f=>c[K(f)]>1?{...f,t:`${f.t} (${n[K(f)]=(n[K(f)]||0)+1})`}:f); }
 function groups(list){ const g=new Map(); list.forEach(f=>{const b=f.g||f.t.replace(/ \(\d+\)$/,''); if(!g.has(b)) g.set(b,[]); g.get(b).push(f)}); return g; }
 
 function render(k){
