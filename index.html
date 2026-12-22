@@ -318,6 +318,7 @@ $('dlg').addEventListener('close',()=>{ $('dFrame').src='about:blank'; });
 $('openNav').onclick=()=>{ $('side').classList.add('open'); $('closeNav').hidden=false; };
 $('closeNav').onclick=()=>{ $('side').classList.remove('open'); $('closeNav').hidden=true; };
 boot();
+if(location.hash.length>1) setTimeout(()=>document.querySelector('.wrap').scrollIntoView(),60);
 loadSheet();
 }
 </script>
