@@ -1,15 +1,18 @@
 /**
- * ملف الإنجاز الإلكتروني – ربط الموقع بفولدرات Google Drive
- * -----------------------------------------------------------
- * 1) شغّل الدالة  setup  مرة واحدة (تعمل الفولدرات وتشاركها).
- * 2) انشر المشروع: نشر ← نشر جديد ← تطبيق ويب ← الوصول: أي شخص.
- * 3) ابعت رابط تطبيق الويب علشان يتربط بالموقع.
+ * ملفات الإنجاز الإلكترونية – سكربت واحد لكل المعلمات
+ * ------------------------------------------------------
+ * كل معلمة ليها فولدر جوه «ملفات إنجاز في صورة موقع إلكتروني».
+ * الموقع بيبعت رقم فولدرها (?root=ID) والسكربت يرجّع ملفاتها.
+ * إنشاء فولدر معلمة جديدة: ?action=new&key=المفتاح&name=الاسم
+ * مشاركة فولدر مع معلمة:  ?action=share&key=المفتاح&root=ID&email=الإيميل
+ * (المفتاح محفوظ في خصائص السكربت ويظهر في السجل عند تشغيل organize)
  */
 
 // ===== الإعدادات =====
-const ROOT_NAME     = 'ملف إنجاز – أحلام عسيري (ارفعي ملفاتك هنا)';
-const TEACHER_EMAIL = '';   // اختياري: إيميل المعلمة لو السكربت شغال من حساب تاني (تتضاف محررة)
-const CACHE_SECONDS = 120;  // الموقع بيشوف الملفات الجديدة خلال دقيقتين على الأكثر
+const PARENT_NAME   = 'ملفات إنجاز في صورة موقع إلكتروني';
+const ROOT_NAME     = 'ملف إنجاز – أحلام عسيري (ارفعي ملفاتك هنا)'; // أول معلمة (الافتراضي لو الموقع ما بعتش root)
+const TEACHER_EMAIL = '';
+const CACHE_SECONDS = 120;
 
 // ===== هيكل الفولدرات (نفس بنود الموقع) =====
 const STRUCTURE = [
@@ -151,7 +154,7 @@ function setup() {
     const main = getOrCreate_(root, g[0]);
     g[1].forEach(function (sub) { getOrCreate_(main, sub); });
   });
-  CacheService.getScriptCache().remove('index');
+  CacheService.getScriptCache().remove('idx:' + root.getId());
   Logger.log('✅ تم إنشاء الفولدرات. رابط الفولدر الرئيسي:');
   Logger.log(root.getUrl());
 }
@@ -161,23 +164,103 @@ function getOrCreate_(parent, name) {
   return it.hasNext() ? it.next() : parent.createFolder(name);
 }
 
-// ===== 2) الموقع بيسأل هنا عن الملفات =====
-function doGet(e) {
-  const p = (e && e.parameter) || {};
-  const cache = CacheService.getScriptCache();
-  let json = p.refresh ? null : cache.get('index');
-  if (!json) {
-    json = JSON.stringify(buildIndex_());
-    if (json.length < 95000) cache.put('index', json, CACHE_SECONDS);
+// ===== تنظيم: فولدر أب واحد لكل المعلمات (تتشغل مرة واحدة) =====
+function organize() {
+  const props = PropertiesService.getScriptProperties();
+  const parent = parent_();
+  const rid = props.getProperty('ROOT_ID');
+  if (rid) {
+    const r = DriveApp.getFolderById(rid);
+    if (!isChildOf_(r, parent.getId())) r.moveTo(parent);
   }
-  const cb = String(p.callback || '').replace(/[^\w.$]/g, '');
-  if (cb) return ContentService.createTextOutput(cb + '(' + json + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
-  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+  if (!props.getProperty('SETUP_KEY')) props.setProperty('SETUP_KEY', Utilities.getUuid().replace(/-/g, '').slice(0, 20));
+  Logger.log('الفولدر الأب: ' + parent.getUrl());
+  Logger.log('KEY=' + props.getProperty('SETUP_KEY'));
 }
 
-function buildIndex_() {
-  const id = PropertiesService.getScriptProperties().getProperty('ROOT_ID');
-  if (!id) return { ok: false, error: 'شغّل setup أولًا' };
+function parent_() {
+  const props = PropertiesService.getScriptProperties();
+  let p = null;
+  const pid = props.getProperty('PARENT_ID');
+  if (pid) { try { p = DriveApp.getFolderById(pid); if (p.isTrashed()) p = null; } catch (e) { p = null; } }
+  if (!p) {
+    const it = DriveApp.getRootFolder().getFoldersByName(PARENT_NAME);
+    p = it.hasNext() ? it.next() : DriveApp.createFolder(PARENT_NAME);
+    props.setProperty('PARENT_ID', p.getId());
+  }
+  return p;
+}
+
+function isChildOf_(folder, parentId) {
+  const ps = folder.getParents();
+  while (ps.hasNext()) if (ps.next().getId() === parentId) return true;
+  return false;
+}
+
+// ===== فولدر معلمة جديدة بالبنود =====
+function newTeacher_(name, structure, email) {
+  const parent = parent_();
+  const root = getOrCreate_(parent, name);
+  try { root.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+  (structure || STRUCTURE).forEach(function (g) {
+    const main = getOrCreate_(root, g[0]);
+    (g[1] || []).forEach(function (sub) { getOrCreate_(main, sub); });
+  });
+  if (email) root.addEditor(email);
+  return { ok: true, id: root.getId(), url: root.getUrl(), name: root.getName() };
+}
+
+// ===== الموقع بيسأل هنا =====
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  let out;
+  try { out = route_(p); } catch (err) { out = JSON.stringify({ ok: false, error: String(err) }); }
+  const cb = String(p.callback || '').replace(/[^\w.$]/g, '');
+  if (cb) return ContentService.createTextOutput(cb + '(' + out + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+
+function route_(p) {
+  const props = PropertiesService.getScriptProperties();
+  if (p.action) {
+    const key = props.getProperty('SETUP_KEY');
+    if (!key || p.key !== key) return JSON.stringify({ ok: false, error: 'مفتاح غير صحيح' });
+    if (p.action === 'new') {
+      const name = String(p.name || '').trim();
+      if (!name) return JSON.stringify({ ok: false, error: 'name مطلوب' });
+      const st = p.structure ? JSON.parse(p.structure) : null;
+      return JSON.stringify(newTeacher_(name, st, p.email || ''));
+    }
+    if (p.action === 'share') {
+      const f = DriveApp.getFolderById(p.root);
+      if (!isChildOf_(f, parent_().getId())) return JSON.stringify({ ok: false, error: 'الفولدر مش جوه الفولدر الأب' });
+      f.addEditor(String(p.email));
+      return JSON.stringify({ ok: true });
+    }
+    if (p.action === 'list') {
+      const it = parent_().getFolders(), arr = [];
+      while (it.hasNext()) { const f = it.next(); arr.push({ id: f.getId(), name: f.getName() }); }
+      return JSON.stringify({ ok: true, folders: arr });
+    }
+    return JSON.stringify({ ok: false, error: 'action غير معروف' });
+  }
+  let rootId = props.getProperty('ROOT_ID');
+  if (p.root) {
+    const f = DriveApp.getFolderById(p.root);
+    if (!isChildOf_(f, parent_().getId())) return JSON.stringify({ ok: false, error: 'فولدر غير مسموح' });
+    rootId = f.getId();
+  }
+  if (!rootId) return JSON.stringify({ ok: false, error: 'لا يوجد فولدر' });
+  const cache = CacheService.getScriptCache(), ck = 'idx:' + rootId;
+  let json = p.refresh ? null : cache.get(ck);
+  if (!json) {
+    json = JSON.stringify(buildIndex_(rootId));
+    if (json.length < 95000) cache.put(ck, json, CACHE_SECONDS);
+  }
+  return json;
+}
+
+function buildIndex_(id) {
   const root = DriveApp.getFolderById(id);
   const groups = [];
   const mains = root.getFolders();
