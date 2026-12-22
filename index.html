@@ -38,6 +38,9 @@ table.cal tr.hol td:first-child{border-inline-start:4px solid var(--gold)}
 table.cal tr.end td{background:#d4a01718;font-weight:700}
 @media(max-width:600px){table.cal{min-width:0;font-size:14px}table.cal td:not(:first-child){white-space:normal}table.cal td,table.cal th{padding:9px 8px}}
 .src{font-size:13px;color:var(--mute);margin-top:8px}
+.icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.icgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--teal2)}
+.icgrid .ic{width:30px;height:30px}.icgrid b{color:var(--ink);font-size:15px}
 </style>
 </head>
 <body>
@@ -63,12 +66,12 @@ table.cal tr.end td{background:#d4a01718;font-weight:700}
 <header class="hero">
  <svg class="pat" aria-hidden="true"><defs><pattern id="p" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 3 43 27 67 35 43 43 35 67 27 43 3 35 27 27Z" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="35" cy="35" r="7" fill="none" stroke="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
  <div class="in">
-  <div class="av" aria-hidden="true">أ</div>
+  <div class="av" id="hAv" aria-hidden="true">أ</div>
   <div>
-   <div class="k">ملف الإنجاز الإلكتروني – العام الدراسي 1448هـ</div>
-   <h1>المعلمة أحلام أحمد محمد عسيري</h1>
-   <p>معلمة اللغة العربية – ثانوية العصر النموذجية، الإدارة العامة للتعليم بمنطقة تبوك</p>
-   <div class="tags"><span>الكفايات اللغوية ٢</span><span>القدرات (الجزء اللفظي)</span><span>الصف الثاني الثانوي</span><span>بكالوريوس لغة عربية</span></div>
+   <div class="k" id="hK">ملف الإنجاز الإلكتروني – العام الدراسي 1448هـ</div>
+   <h1 id="hName">المعلمة أحلام أحمد محمد عسيري</h1>
+   <p id="hJob">معلمة اللغة العربية – ثانوية العصر النموذجية، الإدارة العامة للتعليم بمنطقة تبوك</p>
+   <div class="tags" id="hTags"><span>الكفايات اللغوية ٢</span><span>القدرات (الجزء اللفظي)</span><span>الصف الثاني الثانوي</span><span>بكالوريوس لغة عربية</span></div>
   </div>
  </div>
 </header>
@@ -147,652 +150,17 @@ footer img{width:110px;height:110px;background:#fff;border-radius:10px;padding:6
 <dialog id="dlg"><div class="hd"><b id="dTitle"></b><a id="dOpen" href="#" target="_blank" rel="noopener">فتح في Drive</a><button id="dClose">إغلاق ✕</button></div><iframe id="dFrame" title="معاينة الملف" allow="autoplay"></iframe></dialog>
 
 <footer><div class="in">
- <div><b>المعلمة أحلام أحمد محمد عسيري</b><br>معلمة اللغة العربية – ثانوية العصر النموذجية بتبوك<br>مديرة المدرسة: أ. عبير بنت حميد المالكي<br><small>العام الدراسي 1448هـ</small></div>
+ <div id="fInfo"><b>المعلمة أحلام أحمد محمد عسيري</b><br>معلمة اللغة العربية – ثانوية العصر النموذجية بتبوك<br>مديرة المدرسة: أ. عبير بنت حميد المالكي<br><small>العام الدراسي 1448هـ</small></div>
  <div style="display:flex;align-items:center;gap:12px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKCAIAAAD0S4FSAAAG2ElEQVR4Xu3cMa7kxhlGUY+hTHsyvHTBe3LchrOJCiN9UyLfnXNysqvIvqjkB799Pp9/AEX/LG4K+D95Q5a8IUvekCVvyJI3ZMkbsuQNWfKGLHlDlrwhS96QJW/IkjdkyRuy5A1Z8oYseUOWvCHrt2Vnv//7X8vlL/TfP/7zl1d1fhrLnRdfcVVn5yfpP/k9pzdkyRuy5A1Z8oYseUOWvCFL3pAlb8iSN2RNU2tnT81pnS1TTcu191Z1fs73ZryW93tvVb/af/LM6Q1Z8oYseUOWvCFL3pAlb8iSN2TJG7LkDVkXp9bO7k2ALdNUZ8us1bLfZUfL7y6Wb7wt+13ce1ZP7cjpDVnyhix5Q5a8IUvekCVvyJI3ZMkbsuQNWY9NrX1Fy1TTMvF2tsyHLZbfXa7lxzm9IUvekCVvyJI3ZMkbsuQNWfKGLHlDlrwhy9Tan7B8MWuZ03rq2sUy4bfsl+85vSFL3pAlb8iSN2TJG7LkDVnyhix5Q5a8IeuxqbVlAuwpT01T3XtWy2zZ8vW45dp77j3npzi9IUvekCVvyJI3ZMkbsuQNWfKGLHlDlrwh6+LU2jIRxffuTcu9c3rsnl/tP+n0hix5Q5a8IUvekCVvyJI3ZMkbsuQNWfKGrG+fzye7uYp7U2vLFNdTE2+9L6Ld4/SGLHlDlrwhS96QJW/IkjdkyRuy5A1Z8oasaWptmXm656lpqsW9Nd+b8bo3S3e2/O5XvHbh9IYseUOWvCFL3pAlb8iSN2TJG7LkDVnyhqxpau1smRBa7nx2bz5s+d17lrewXPvON7i8/a84/+f0hix5Q5a8IUvekCVvyJI3ZMkbsuQNWfKGrN+WnZlq+lmWr9Yt01TL7y6WNZ/du/M999bs9IYseUOWvCFL3pAlb8iSN2TJG7LkDVnyhqyXfmttmaZaZoCWObxlzWfLjs6W/S7e+ayWVb3zK25Ob8iSN2TJG7LkDVnyhix5Q5a8IUvekCVvyLr4rbWzexNC9353sUw1LTv6ihNv73xW53/sU/N/Z05vyJI3ZMkbsuQNWfKGLHlDlrwhS96QJW/Imr61tkzqPDW1drasanFvTuts+d3l2mVVyxtc1vwV5/+c3pAlb8iSN2TJG7LkDVnyhix5Q5a8IUvekDV9a+2eZbpo8dRk0tlTq7r3FpY7n69d7ny2TDQua144vSFL3pAlb8iSN2TJG7LkDVnyhix5Q5a8IWv61to73fsC3L2JqOXOy0zbvUms5S2c3bvzPU+t2ekNWfKGLHlDlrwhS96QJW/IkjdkyRuy5A1Z07fWnprFWTy15mW27GzZ0bKqZeJtWfNi+d1lv8tzXji9IUvekCVvyJI3ZMkbsuQNWfKGLHlDlrwha5paO1umfBbLhNCy5nvfS1vuvFiexuLebNnyJJdrl1KW/7PTG7LkDVnyhix5Q5a8IUvekCVvyJI3ZMkbsi5Ord2b8lnmeO5NRC3uzYctd17e4L13tOzonZZndeb0hix5Q5a8IUvekCVvyJI3ZMkbsuQNWfKGrItTa4t781L3JoTO7u3o7N6M170d3XtHX/FpLJzekCVvyJI3ZMkbsuQNWfKGLHlDlrwhS96Q9dKptbNlXmq589nyFbd7npoAW3733mzZPcua7/1znN6QJW/IkjdkyRuy5A1Z8oYseUOWvCFL3pD17fP5ZDf3sy2TSWdfcQ5vsex3mYc7u/d+F8t+nd6QJW/IkjdkyRuy5A1Z8oYseUOWvCFL3pA1fWvtnVM+i2VC6Gy58zLjde8dvXNV975btlje/sLpDVnyhix5Q5a8IUvekCVvyJI3ZMkbsuQNWdPU2tlTkzpnyxTXvTmt5c7LW7g343VvR8t+F+/8P585vSFL3pAlb8iSN2TJG7LkDVnyhix5Q5a8Ievi1NrZMj12dm+6aJnxemq/9353eRrLTNu9HS3urWr5Pzu9IUvekCVvyJI3ZMkbsuQNWfKGLHlDlrwh67GpNX7cMre0XLtMYi3XLjNtT137Tk5vyJI3ZMkbsuQNWfKGLHlDlrwhS96QJW/IMrX2N1mmqc6emktbVnWeaVu+4rZMyy3XLpY3eOb0hix5Q5a8IUvekCVvyJI3ZMkbsuQNWfKGrMem1u5N6rzTMhG1PKt7E2DLqnozfPd2tHB6Q5a8IUvekCVvyJI3ZMkbsuQNWfKGLHlD1rfP5/OXN7dMYr3Tvdmj5c7LfNg9y9u/t6NlVffc2++Z0xuy5A1Z8oYseUOWvCFL3pAlb8iSN2TJG7KmqTXgzZzekCVvyJI3ZMkbsuQNWfKGLHlDlrwhS96QJW/IkjdkyRuy5A1Z8oYseUOWvCFL3pAlb8iSN2T9D0pYUbWFl7CsAAAAAElFTkSuQmCC" alt="باركود ملف الإنجاز"><span>امسحي الرمز<br>لفتح ملف الإنجاز</span></div>
 </div></footer>
 
 <script>
 {
-const FILES = {
-"plans": [
-{
-"t": "خطة أسبوعية (1)",
-"id": "1zuML79CEd3KUzkUDxo6iGrty2QTfxo2H",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (2)",
-"id": "1y4I7NEdgzgMQes-JGPDeKyX8vPMVjiC-",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (3)",
-"id": "1mzsAzOT52JnChfN6PKK2eGAJIJJh3CQK",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (4)",
-"id": "1hmII1SkRqQ7gyRjke0xKtaNhVarNA-Pf",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (5)",
-"id": "1_rdRZa9nqZ13t0k3-IQrbkC2G1uTTYLj",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (6)",
-"id": "1Y7GQF6j4Aq707rP89QE21NseWLRE205b",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (7)",
-"id": "1X-E2wAutMA6YX7TfeYkXZEKVQeVRttAJ",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (8)",
-"id": "1G8Vq9G-wRogeZzGdtWc3ciWOqi82VfC5",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (9)",
-"id": "1u2mDXUPHCYaQ6y7grK3eQaYVDhKqN_pl",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (10)",
-"id": "1ovd4HQfUP-af2ER41ZbN7yBlDmrq4P7C",
-"k": "docx"
-},
-{
-"t": "خطة أسبوعية (11)",
-"id": "1ojLw__50GLKpxPMuE8jzRYUXTrE4yhNl",
-"k": "docx"
-},
-{
-"t": "خطة أسبوعية (12)",
-"id": "1jwuHL3mFrN4t9q1oinzcjlmPkJkbU2cE",
-"k": "docx"
-},
-{
-"t": "خطة أسبوعية (13)",
-"id": "1ef6_xAktQ1Dfrc_IawKfh-k6N-5fZx0k",
-"k": "docx"
-},
-{
-"t": "خطة أسبوعية (14)",
-"id": "1cs3C7iJsq3sZVZjzzhtoInRzb4zcOo35",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (15)",
-"id": "1YRwWtIEwT0_D3tmP4y5xF84MbW83s-yM",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (16)",
-"id": "1Ukk7IhzSLJRcXmxlQ0-idjKciPSTh8Vk",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (17)",
-"id": "1Rvk5xEGxPzFKOaROnSAXf7pQwUghi1Jx",
-"k": "docx"
-},
-{
-"t": "خطة أسبوعية (18)",
-"id": "1H0ONd9jegfQsLzm3mkDin7WqY9PxRsRy",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (19)",
-"id": "1EvJd_vgxlsGySMkI-bORvz1wJNtjrSmB",
-"k": "pdf"
-},
-{
-"t": "خطة أسبوعية (20)",
-"id": "19gt8v2i7vs1rju46f3eRNX5RwehEdqxC",
-"k": "docx"
-},
-{
-"t": "نسخة الخطة الأسبوعية – الأسبوع الثالث عشر",
-"id": "1bNBe6RFGePDR8_hFOfKSyGIiI5YdcFGl",
-"k": "docx"
-},
-{
-"t": "الأسبوع الثاني – كفايات لغوية ٢",
-"id": "1Rm6CMMUf_z7lN6gPqouKwk2YDbzzUaHs",
-"k": "docx"
-}
-],
-"tests": [
-{
-"t": "تحليل أثر تنويع الاستراتيجيات (1)",
-"id": "1zhJJ9ElXVyV0lgQfBoStv3Gt6mbj4SuI",
-"k": "pdf"
-},
-{
-"t": "تقرير قياس الأثر (1)",
-"id": "1zEt7KnxJtDqwtwCtpuWXYynZFkawv3gu",
-"k": "pdf"
-},
-{
-"t": "جدول تشخيص الطالبات",
-"id": "1tL0PrRSnRzmTILTvx3l47jyu-aJRVCx8",
-"k": "pdf"
-},
-{
-"t": "تقرير تنوع أساليب التقويم (1)",
-"id": "1ccX_jkZx-SbpzrI4lSCqTvPyWeS6Y5tB",
-"k": "pdf"
-},
-{
-"t": "تقرير تنوع أساليب التقويم (2)",
-"id": "1YfMVk6QR6xEAfjCpVu3RZnurgrs2irgC",
-"k": "pdf"
-},
-{
-"t": "تقرير تشخيص الفجوات التعليمية (1)",
-"id": "1WEGHn4YWHGIO6C5cP3BysP7gea1hxmfH",
-"k": "pdf"
-},
-{
-"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (1)",
-"id": "1QofK-Gr4_av_UDpMZiGiqBfhy4DqA0qg",
-"k": "pdf"
-},
-{
-"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة (2)",
-"id": "1L1OFg9tSzj-WGv-B4uq_Au-IVI1t8Mxs",
-"k": "pdf"
-},
-{
-"t": "تحليل أثر تنويع الاستراتيجيات (2)",
-"id": "1HNykpRRd6NWJmA5gKEQmL7Iu3cKOWOiW",
-"k": "pdf"
-},
-{
-"t": "تحليل نتائج الاختبار التشخيصي القبلي",
-"id": "1FOz5VJsrdjyAwjZ-tdPmOP4-qs9O_FXx",
-"k": "pdf"
-},
-{
-"t": "تقرير تنوع أساليب التقويم (3)",
-"id": "19J0EFJNCMtfm-XfX4L6jVe1qrnGYox9X",
-"k": "pdf"
-},
-{
-"t": "كشف رصد الدرجات (1)",
-"id": "1zeX1ScFNjdjY_NwpJs92eKFnddPANK9_",
-"k": "pdf"
-},
-{
-"t": "نموذج اختبار",
-"id": "1nhFCSf3j17vZZ19XzoPmkxIU_RvOYgep",
-"k": "pdf"
-},
-{
-"t": "تقرير قياس الأثر (2)",
-"id": "1lazd-I9QhgKqvleQPTqNpVW82DDo2VqX",
-"k": "pdf"
-},
-{
-"t": "تقرير قياس الأثر (3)",
-"id": "1ghViXDlvFxTaDVw7NFcC1LRPUnbi5GsC",
-"k": "docx"
-},
-{
-"t": "كشف رصد الدرجات (2)",
-"id": "1eMPclGJBuxZUehCPCBJ5BkRgFh3COcYU",
-"k": "pdf"
-},
-{
-"t": "تقرير تشخيص الفجوات التعليمية (2)",
-"id": "1bZBzpbfvPrhdzfBnxAMt9V7r9ScxWScL",
-"k": "pdf"
-},
-{
-"t": "تحليل النتائج بالرسوم البيانية",
-"id": "1C4hjJtneyyAy7E2zcJnGKCCg5hLgSfkN",
-"k": "pdf"
-},
-{
-"t": "كشف رصد الدرجات (3)",
-"id": "18lnSkwOxluu_LmueUgl2Y4IUGqnFDy93",
-"k": "pdf"
-}
-],
-"curr": [
-{
-"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (1)",
-"id": "1yYRd1cyIvewetYVSaM5Qa95r8ClPCftf",
-"k": "pdf"
-},
-{
-"t": "تقرير التغذية الراجعة",
-"id": "1vkcuo8hYA-6bP1keFVZCBLK5Jbb5Er4h",
-"k": "pdf"
-},
-{
-"t": "الجدول الزمني للتغذية الراجعة (1)",
-"id": "1ro3cT3Ur6FLl5vnP08dIzWJxTWIA889A",
-"k": "pdf"
-},
-{
-"t": "تقرير إعداد وتنفيذ خطة التعلم",
-"id": "1pF_-gJa89Pb0Sqt21QYp1IXsDHv-CxmR",
-"k": "pdf"
-},
-{
-"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي (2)",
-"id": "1fPj587OxaJw1scckqN7gI7VARnZLM2Dv",
-"k": "pdf"
-},
-{
-"t": "تقرير البرامج الرقمية",
-"id": "1eYc6lbwBoedi9dqdGjAoQzSPFszTi0N0",
-"k": "pdf"
-},
-{
-"t": "تقرير البرامج الرقمية العلاجية (1)",
-"id": "1cZx6RiALd2f9QOcCchICxvwO97vC-2u-",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ استراتيجية تعليمية (1)",
-"id": "1SjO7mPfMi2zkaEQe4WCSQObdAJrqyrme",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ مبادرة تعليمية",
-"id": "1SURnkGF45-0-yFthazYLJZTJhBATm8fU",
-"k": "pdf"
-},
-{
-"t": "الجدول الزمني للتغذية الراجعة (2)",
-"id": "1STlGhu-p7VXN0tl52PmY8tFgFqaig83t",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ استراتيجية تعليمية (2)",
-"id": "1PH-MAwA0H6jz53thS-JNGjDvgbkrnlwZ",
-"k": "docx"
-},
-{
-"t": "تقرير البرامج الرقمية العلاجية (2)",
-"id": "1GuuYT1XUub5v-eRWK6w71266li_epM9O",
-"k": "pdf"
-},
-{
-"t": "تقرير البرامج الرقمية العلاجية (3)",
-"id": "1E5adhPxzaC_Y3qv5eaGzue6Ik1si9d4t",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ استراتيجية تعليمية (3)",
-"id": "1Af9HhYrmTo2OqG9EkK2IPG5hskKgBuJu",
-"k": "pdf"
-},
-{
-"t": "تقرير تهيئة البيئة التعليمية",
-"id": "1AUIGFrXmBjwTS0pFJUTcz3Ax0stGHS3T",
-"k": "pdf"
-},
-{
-"t": "خطة علاجية",
-"id": "16vTyny38Ak48uJI6KogD7EFV05_USGJM",
-"k": "pdf"
-},
-{
-"t": "تقرير متابعة أداء الطالبات",
-"id": "11Mr6gsKinK2rvAGYcrIiKbe1nQH1H8F8",
-"k": "pdf"
-},
-{
-"t": "تقرير نشاط صفي",
-"id": "1fg8qgiMBUIJ5nyv35QMtBSwKwQqGXqfW",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ استراتيجية تعليمية (4)",
-"id": "1SpNjdeQ3R5P6Npk5Zs9dwL6hjxWZ4ogH",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ استراتيجية تعليمية (5)",
-"id": "1JjXfSicAGhBZ_3wf6ct7E6TY3BhpUYJX",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ استراتيجية تعليمية (6)",
-"id": "10riD3wsbi_eR8AYDPXAPzbcbwcZy8Aqg",
-"k": "pdf"
-}
-],
-"extra": [
-{
-"t": "تقرير تهيئة بيئة المتعلمات للمشاركة في الأنشطة",
-"id": "1xVj0wpMOdqgp7237MZx0ODSazWOZA-2v",
-"k": "pdf"
-},
-{
-"t": "تقرير نشاط طلابي",
-"id": "1K0guLuBcNjciOLcZ8Rwr1PgrWzYo_r8R",
-"k": "pdf"
-}
-],
-"qudrat": [
-{
-"t": "تقرير تنفيذ حصة القدرات (1)",
-"id": "1uetlAcvwGVyZ953bfsd4t5yNjvfOADIZ",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (2)",
-"id": "1aRBjsd0s1-Kd6cJKKPSvhO_7g_QcxoUD",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (3)",
-"id": "1VvxYoq8tYclzFNNyzXcS_Ccp4EB7FN8q",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (4)",
-"id": "1U2FCckfCAmBKmxGvPVELNI1AX5UtWkiI",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (5)",
-"id": "1H0gdZHG6Cw4JWqY6iooZzXnFgZcabdOv",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (6)",
-"id": "1Awy2pvmzY6Spl845btFrDvcY5Rln-Rxk",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (7)",
-"id": "11Bz87dVpVM6UtYab-QgYXamW8F44qP6N",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة القدرات (8)",
-"id": "115A2kBzZmi5Vi59IHACej5d0lg2XwBLs",
-"k": "pdf"
-},
-{
-"t": "تقرير الأسبوع الثاني للقدرات (المفردة الشاذة)",
-"id": "1QmMM33nMlXFIjnyr5yjpATWhWa8n05QQ",
-"k": "pdf"
-}
-],
-"enrich": [
-{
-"t": "خطة إثرائية (1)",
-"id": "1pbmtCRxEEnMRhug3yy3RXQbUih1B4fdf",
-"k": "pdf"
-},
-{
-"t": "شواهد الحصة الإثرائية (1)",
-"id": "1lCbIAyLmLhaI_dxCyqO3zh1Bz3lMvB6u",
-"k": "pdf"
-},
-{
-"t": "شواهد الحصة الإثرائية (2)",
-"id": "1X0Rkrxj0s6TEiiYFMtaCeD2HCCd3QeLj",
-"k": "pdf"
-},
-{
-"t": "خطة إثرائية (2)",
-"id": "1NOAw-9vkD-9cA5ZzFZlSh2y-oB9YTcJo",
-"k": "pdf"
-},
-{
-"t": "شواهد الحصة الإثرائية (3)",
-"id": "187ARD5jpOT3VatwgBNMfV-AcSoFCs4RB",
-"k": "pdf"
-},
-{
-"t": "خطة إثرائية (3)",
-"id": "10MaPgGG_7aC8u6HoHdkPbZd92xm9eo57",
-"k": "pdf"
-}
-],
-"growth": [
-{
-"t": "تقرير جلسات مجتمعات التعلم المهنية (1)",
-"id": "1oKjHFznQbuTVpp_5c5jmWMsQPrrnce5I",
-"k": "pdf"
-},
-{
-"t": "تقرير جلسات مجتمعات التعلم المهنية (2)",
-"id": "1Yjt3s5EMO5zB9HuTx3rraPHKyZpwxCjk",
-"k": "pdf"
-},
-{
-"t": "تقرير التفاعل مع مجتمع التعلم المهني",
-"id": "1lyNQXRobjqcNgSIxhhleXuLHV4R-DvD3",
-"k": "pdf"
-},
-{
-"t": "استمارة متابعة",
-"id": "1kHwii3LcWo1Vq7dOO7Ob73wgSBp3YK_o",
-"k": "pdf"
-},
-{
-"t": "شهادة حضور: تعزيز المهارات الأساسية في اللغة العربية المستهدفة في PISA (9 ساعات)",
-"id": "1qBHTnx50imKc26oBqb4iiTEJZm9k7X6e",
-"k": "img"
-},
-{
-"t": "شهادة حضور: مهارات التحدث والقراءة (6 ساعات)",
-"id": "1LOh-NUqZvJ7BEsY4mhaYKTPGSAXm2b5j",
-"k": "img"
-},
-{
-"t": "شهادة حضور: برنامج تدريبي – المعهد الوطني للتطوير المهني التعليمي",
-"id": "1go2_opGaTRxI-GmRnKAEisQVrvpvGBun",
-"k": "img"
-},
-{
-"t": "شهادة حضور: التقويم من أجل التعلم (6 ساعات)",
-"id": "1wcSvGhiWot8UOUfe5kjZtpEPnYH1uNei",
-"k": "img"
-}
-],
-"visits": [
-{
-"t": "استمارة الزيارات التبادلية (1)",
-"id": "1o8-1BcHr-9-fbTsYBTVx5oY9xQk-tgOk",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارات التبادلية (2)",
-"id": "1ZArgRoqBvBwN_2f8hXrroAqf-g-26FEm",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارات التبادلية (3)",
-"id": "1XBNfAvYkTVbFILYmU3Z4XqNLtLf1R7aY",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارة الصفية (1)",
-"id": "1NOPB1K9IIAO_QAZTojdHo0JLLtisZET8",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارة الصفية (2)",
-"id": "1nSMItLwz6_SUSywvjmWeNFqIz6Ls-X9s",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارة الصفية (3)",
-"id": "1aXKDaKrkIDFR5rJIFJErmFhfc60yDtUU",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارة الصفية (4)",
-"id": "1YN4G_RFxMt3-YzLL4a5rkwJGIEKWyTmc",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارة الصفية (5)",
-"id": "1P1WZ8hoAtsybtIGZaj_QVMU7gi2_2Cvx",
-"k": "pdf"
-},
-{
-"t": "استمارة الزيارة الصفية (6)",
-"id": "1GJmjSRkwd2XktsoQxQ7VHl4IYtOrqaFO",
-"k": "pdf"
-}
-],
-"skills": [
-{
-"t": "مهارات مادة الكفايات اللغوية (1)",
-"id": "1lEvkssOtzm7p-xNjY7z8Rl_cyQ_d_q9L",
-"k": "pdf"
-},
-{
-"t": "مصفوفة نواتج التعلم المستهدفة (1)",
-"id": "1kBvX36T5wY_IIDNjzU2PlkP1e5TanmCC",
-"k": "pdf"
-},
-{
-"t": "مصفوفة نواتج التعلم المستهدفة (2)",
-"id": "1k0T-h0dII1xeZubwN_AZMpQln955CX6n",
-"k": "pdf"
-},
-{
-"t": "مهارات مادة الكفايات اللغوية (2)",
-"id": "1Sv1jibT6QIMWoNjdSFXeKP9T1b4w2P7h",
-"k": "docx"
-}
-],
-"students": [
-{
-"t": "تقرير المشاريع الطلابية",
-"id": "1MJUeWLjFBULnAodVcaODaDbEqGvP41iV",
-"k": "pdf"
-},
-{
-"t": "تقرير متابعة واجبات الطالبات",
-"id": "1KUDSHq4Cz0cFIFzNpfD_Ueh_zIr85FCc",
-"k": "pdf"
-},
-{
-"t": "تقرير المشاريع الرقمية للطالبات",
-"id": "1Ijus9ZlIibfpsMt6qEI0fGsg8Q99Lz3b",
-"k": "pdf"
-},
-{
-"t": "تقرير البحوث الرقمية للطالبات",
-"id": "1u_aKqc0kWe8qUSMNAnct-Z6FhKkRJOAW",
-"k": "pdf"
-}
-],
-"waiting": [
-{
-"t": "تقرير تنفيذ حصة انتظار",
-"id": "17Isqf8xTkEm_H2wJi4DA5alMHd_rVjNR",
-"k": "pdf"
-},
-{
-"t": "تقرير حصة الاحتياط",
-"id": "1FJu-qFlwc4Ry2LlMKTzYKZf8tRSqAd7v",
-"k": "pdf"
-},
-{
-"t": "تقرير تنفيذ حصة انتظار ٣",
-"id": "13Vlb9-yvh3IzsQD5kFTdKCe5fUyZBMli",
-"k": "docx"
-}
-],
-"dist": [
-{
-"t": "توزيع منهج الكفايات اللغوية ٢",
-"id": "11fG9dVAjLmMEjZNBUm2RiKfsA00lxDhr",
-"k": "pdf"
-},
-{
-"t": "توزيع المنهج",
-"id": "1ytR3_tS1JuOG3Qhxy847zJSzv_E6Q1gH",
-"k": "pdf"
-}
-],
-"knowledge": [
-{
-"t": "بحث إجرائي: مشكلة المدود والهمزات في الإملاء لدى طالبات الصف الثاني الثانوي",
-"id": "1LYXFzkjglScytfeCpV359pmch-coJssQ",
-"k": "docx"
-},
-{
-"t": "خطة البحث الإجرائي",
-"id": "12UqbyfCNsyp1YheLnrFhl6wkh0O1DPz5",
-"k": "docx"
-}
-],
-"vision": [
-{
-"t": "رؤية ورسالة مدارس العصر النموذجية",
-"id": "1_vS8XT3B28YABdjoCd8_QyQJRQeYqpOt",
-"k": "pdf"
-}
-],
-"cv": [
-{
-"t": "السيرة الذاتية",
-"id": "1qRzRUAUoPd9iVLG22IcoOutjOSQzUDYc",
-"k": "pdf"
-},
-{
-"t": "السيرة الذاتية التفصيلية",
-"id": "1r1jCeoYC4nGQmxFCjZRzlyIdCsZHyPJy",
-"k": "pdf"
-}
-],
-"schedule": [
-{
-"t": "جدول الحصص",
-"id": "1fUtc86lnwJUHyRfVzGYaN0qetGhuT4gH",
-"k": "pdf"
-}
-]
-};
-const S = [
- ['home','الرئيسية',null],
- ['cv','السيرة الذاتية','المؤهل والخبرات والمهارات المهنية.'],
- ['vision','رؤية ورسالة المدارس','رؤية ورسالة مدارس العصر النموذجية بتبوك.'],
- ['intro','مقدمة ملف الإنجاز',null],
- ['goals','أهداف ملف الإنجاز',null],
- ['edugoals','أهداف التعليم بالمملكة العربية السعودية',null],
- ['charter','ميثاق مهنة التعليم وأخلاقيات المهنة',null],
- ['growth','النمو المهني والدورات','الدورات وشهادات الحضور، ومجتمعات التعلم المهنية.'],
- ['visits','الزيارات الصفية','استمارات الزيارات الصفية والزيارات التبادلية.'],
- ['thanks','شهادات الشكر','شهادات الشكر والتقدير.'],
- ['knowledge','الإنتاج المعرفي','البحوث الإجرائية والإنتاج العلمي للمعلمة.'],
- ['curr','الأنشطة المنهجية','تقارير تنفيذ الاستراتيجيات، والخطط العلاجية، والبرامج الرقمية، والتغذية الراجعة.'],
- ['qudrat','حصص القدرات','تقارير تنفيذ حصص القدرات (الجزء اللفظي).'],
- ['enrich','الخطط الإثرائية','الخطط الإثرائية وشواهد تنفيذ الحصص الإثرائية.'],
- ['extra','الأنشطة اللامنهجية','مشاركات الطالبات في الأنشطة والفعاليات.'],
- ['calendar','التقويم الدراسي','التقويم الدراسي للعام 1448 / 1449هـ – 2026 / 2027م.'],
- ['schedule','الجدول الدراسي','جدول حصص المعلمة.'],
- ['subjgoals','أهداف المادة',null],
- ['skills','مهارات المادة','مهارات الكفايات اللغوية ومصفوفة نواتج التعلم المستهدفة.'],
- ['dist','توزيع المناهج','توزيع منهج الكفايات اللغوية.'],
- ['plans','الخطط الأسبوعية','الخطط الأسبوعية لمادة الكفايات اللغوية.'],
- ['ppt','عروض البوربوينت','العروض التقديمية للدروس.'],
- ['worksheets','أوراق العمل','أوراق العمل والأنشطة التطبيقية.'],
- ['tests','الاختبارات وتحليل النتائج','التشخيص، وتحليل النتائج، وقياس الأثر، وتنوع أساليب التقويم، وكشوف الرصد.'],
- ['waiting','تفعيل حصص الانتظار','تقارير تنفيذ حصص الانتظار والاحتياط.'],
- ['students','أعمال الطلاب','مشاريع الطالبات وبحوثهن وواجباتهن.'],
- ['conclusion','الخاتمة',null]
-];
-const IC = {"home": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> </svg>", "cv": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 10h2\" /> <path d=\"M16 14h2\" /> <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" /> <circle cx=\"9\" cy=\"11\" r=\"2\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "vision": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> </svg>", "intro": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /> </svg>", "goals": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg>", "edugoals": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" /> </svg>", "charter": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"M7 21h10\" /> <path d=\"M12 3v18\" /> <path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" /> </svg>", "growth": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" /> </svg>", "visits": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> </svg>", "thanks": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" /> </svg>", "knowledge": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" /> </svg>", "curr": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" /> </svg>", "qudrat": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" /> <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" /> <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M19.967 17.484A4 4 0 0 1 18 18\" /> </svg>", "enrich": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" /> </svg>", "extra": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" /> </svg>", "calendar": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" /> </svg>", "schedule": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" /> </svg>", "subjgoals": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" /> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" /> </svg>", "skills": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" /> </svg>", "dist": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" /> </svg>", "plans": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" /> </svg>", "ppt": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z\" /> <path d=\"M12 17v4\" /> <path d=\"M8 21h8\" /> <rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "worksheets": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2\" /> <path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /> <path d=\"M8 18h1\" /> </svg>", "tests": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" /> </svg>", "waiting": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" /> </svg>", "students": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /> </svg>", "conclusion": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.801 10A10 10 0 1 1 17 3.335\" /> <path d=\"m9 11 3 3L22 4\" /> </svg>"};
-const TXT = {
+const SHEET_ID = '__SHEET__';
+const ICONS = {"بيت": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> </svg>", "بطاقة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 10h2\" /> <path d=\"M16 14h2\" /> <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" /> <circle cx=\"9\" cy=\"11\" r=\"2\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "عين": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> </svg>", "كتاب": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /> </svg>", "هدف": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg>", "علم": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" /> </svg>", "ميزان": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"M7 21h10\" /> <path d=\"M12 3v18\" /> <path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" /> </svg>", "نمو": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" /> </svg>", "أشخاص": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> </svg>", "وسام": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" /> </svg>", "فكرة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" /> </svg>", "قائمة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" /> </svg>", "عقل": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" /> <path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" /> <path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M19.938 10.5a4 4 0 0 1 .585.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M19.967 17.484A4 4 0 0 1 18 18\" /> </svg>", "لمعة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" /> </svg>", "كأس": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" /> </svg>", "تقويم": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" /> </svg>", "ساعة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" /> </svg>", "دقة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" /> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" /> </svg>", "لغز": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" /> </svg>", "طبقات": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" /> </svg>", "خطة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" /> </svg>", "عرض": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z\" /> <path d=\"M12 17v4\" /> <path d=\"M8 21h8\" /> <rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\" /> </svg>", "ورقة عمل": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2\" /> <path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /> <path d=\"M8 18h1\" /> </svg>", "رسم بياني": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" /> </svg>", "انتظار": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" /> </svg>", "تخرج": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /> </svg>", "إنجاز": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.801 10A10 10 0 1 1 17 3.335\" /> <path d=\"m9 11 3 3L22 4\" /> </svg>", "قلب": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> </svg>", "بريد": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /> </svg>", "ميكروفون": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\" /> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /> <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" /> </svg>", "كاميرا": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" /> </svg>", "صورة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /> </svg>", "فيديو": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" /> </svg>", "مجلد": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /> </svg>", "نجمة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" /> </svg>", "ميدالية": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" /> </svg>", "قلم": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 20h9\" /> <path d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\" /> </svg>", "مكتبة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" /> </svg>", "حاسوب": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16\" /> </svg>", "عالم": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" /> </svg>", "شعلة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" /> </svg>", "عطاء": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 15 6 6\" /> <path d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" /> </svg>", "صحة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" /> </svg>", "رياضة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14.4 14.4 9.6 9.6\" /> <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" /> <path d=\"m21.5 21.5-1.4-1.4\" /> <path d=\"M3.9 3.9 2.5 2.5\" /> <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" /> </svg>", "علوم": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\" /> <path d=\"M8.5 2h7\" /> <path d=\"M7 16h10\" /> </svg>", "رياضيات": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" /> </svg>", "لغات": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m5 8 6 6\" /> <path d=\"m4 14 6-6 2-3\" /> <path d=\"M2 5h12\" /> <path d=\"M7 2h1\" /> <path d=\"m22 22-5-10-5 10\" /> <path d=\"M14 18h6\" /> </svg>", "هلال": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> </svg>", "أمان": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" /> </svg>", "محادثة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> </svg>", "شراكة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" /> </svg>", "ملاحظات": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /> </svg>", "قراءة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 21V7\" /> <path d=\"m16 12 2 2 4-4\" /> <path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\" /> </svg>", "جدول": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 3v18\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" /> </svg>", "تحليل": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" /> </svg>", "باركود": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" /> </svg>", "رابط": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" /> </svg>", "مدرسة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> <path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> <path d=\"M18 5v17\" /> <path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"M6 5v17\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" /> </svg>", "فن": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" /> </svg>", "موسيقى": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9 18V5l12-2v13\" /> <circle cx=\"6\" cy=\"18\" r=\"3\" /> <circle cx=\"18\" cy=\"16\" r=\"3\" /> </svg>", "بيئة": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\" /> <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\" /> </svg>", "موقع": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> </svg>", "إعلان": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" /> </svg>", "مستند": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" /> </svg>", "عرض تقديمي": "<svg class=\"ic\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" /> </svg>"};
+const DEF_S = [["home", "الرئيسية", null, "بيت"], ["cv", "السيرة الذاتية", "المؤهل والخبرات والمهارات المهنية.", "بطاقة"], ["vision", "رؤية ورسالة المدارس", "رؤية ورسالة مدارس العصر النموذجية بتبوك.", "عين"], ["intro", "مقدمة ملف الإنجاز", null, "كتاب"], ["goals", "أهداف ملف الإنجاز", null, "هدف"], ["edugoals", "أهداف التعليم بالمملكة العربية السعودية", null, "علم"], ["charter", "ميثاق مهنة التعليم وأخلاقيات المهنة", null, "ميزان"], ["growth", "النمو المهني والدورات", "الدورات وشهادات الحضور، ومجتمعات التعلم المهنية.", "نمو"], ["visits", "الزيارات الصفية", "استمارات الزيارات الصفية والزيارات التبادلية.", "أشخاص"], ["thanks", "شهادات الشكر", "شهادات الشكر والتقدير.", "وسام"], ["knowledge", "الإنتاج المعرفي", "البحوث الإجرائية والإنتاج العلمي للمعلمة.", "فكرة"], ["curr", "الأنشطة المنهجية", "تقارير تنفيذ الاستراتيجيات، والخطط العلاجية، والبرامج الرقمية، والتغذية الراجعة.", "قائمة"], ["qudrat", "حصص القدرات", "تقارير تنفيذ حصص القدرات (الجزء اللفظي).", "عقل"], ["enrich", "الخطط الإثرائية", "الخطط الإثرائية وشواهد تنفيذ الحصص الإثرائية.", "لمعة"], ["extra", "الأنشطة اللامنهجية", "مشاركات الطالبات في الأنشطة والفعاليات.", "كأس"], ["calendar", "التقويم الدراسي", "التقويم الدراسي للعام 1448 / 1449هـ – 2026 / 2027م.", "تقويم"], ["schedule", "الجدول الدراسي", "جدول حصص المعلمة.", "ساعة"], ["subjgoals", "أهداف المادة", null, "دقة"], ["skills", "مهارات المادة", "مهارات الكفايات اللغوية ومصفوفة نواتج التعلم المستهدفة.", "لغز"], ["dist", "توزيع المناهج", "توزيع منهج الكفايات اللغوية.", "طبقات"], ["plans", "الخطط الأسبوعية", "الخطط الأسبوعية لمادة الكفايات اللغوية.", "خطة"], ["ppt", "عروض البوربوينت", "العروض التقديمية للدروس.", "عرض"], ["worksheets", "أوراق العمل", "أوراق العمل والأنشطة التطبيقية.", "ورقة عمل"], ["tests", "الاختبارات وتحليل النتائج", "التشخيص، وتحليل النتائج، وقياس الأثر، وتنوع أساليب التقويم، وكشوف الرصد.", "رسم بياني"], ["waiting", "تفعيل حصص الانتظار", "تقارير تنفيذ حصص الانتظار والاحتياط.", "انتظار"], ["students", "أعمال الطلاب", "مشاريع الطالبات وبحوثهن وواجباتهن.", "تخرج"], ["conclusion", "الخاتمة", null, "إنجاز"]];
+const DEF_FILES = {"plans": [{"t": "خطة أسبوعية", "id": "1zuML79CEd3KUzkUDxo6iGrty2QTfxo2H", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1y4I7NEdgzgMQes-JGPDeKyX8vPMVjiC-", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1mzsAzOT52JnChfN6PKK2eGAJIJJh3CQK", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1hmII1SkRqQ7gyRjke0xKtaNhVarNA-Pf", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1_rdRZa9nqZ13t0k3-IQrbkC2G1uTTYLj", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1Y7GQF6j4Aq707rP89QE21NseWLRE205b", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1X-E2wAutMA6YX7TfeYkXZEKVQeVRttAJ", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1G8Vq9G-wRogeZzGdtWc3ciWOqi82VfC5", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1u2mDXUPHCYaQ6y7grK3eQaYVDhKqN_pl", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1ovd4HQfUP-af2ER41ZbN7yBlDmrq4P7C", "k": "docx"}, {"t": "خطة أسبوعية", "id": "1ojLw__50GLKpxPMuE8jzRYUXTrE4yhNl", "k": "docx"}, {"t": "خطة أسبوعية", "id": "1jwuHL3mFrN4t9q1oinzcjlmPkJkbU2cE", "k": "docx"}, {"t": "خطة أسبوعية", "id": "1ef6_xAktQ1Dfrc_IawKfh-k6N-5fZx0k", "k": "docx"}, {"t": "خطة أسبوعية", "id": "1cs3C7iJsq3sZVZjzzhtoInRzb4zcOo35", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1YRwWtIEwT0_D3tmP4y5xF84MbW83s-yM", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1Ukk7IhzSLJRcXmxlQ0-idjKciPSTh8Vk", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1Rvk5xEGxPzFKOaROnSAXf7pQwUghi1Jx", "k": "docx"}, {"t": "خطة أسبوعية", "id": "1H0ONd9jegfQsLzm3mkDin7WqY9PxRsRy", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "1EvJd_vgxlsGySMkI-bORvz1wJNtjrSmB", "k": "pdf"}, {"t": "خطة أسبوعية", "id": "19gt8v2i7vs1rju46f3eRNX5RwehEdqxC", "k": "docx"}, {"t": "نسخة الخطة الأسبوعية – الأسبوع الثالث عشر", "id": "1bNBe6RFGePDR8_hFOfKSyGIiI5YdcFGl", "k": "docx"}, {"t": "الأسبوع الثاني – كفايات لغوية ٢", "id": "1Rm6CMMUf_z7lN6gPqouKwk2YDbzzUaHs", "k": "docx"}], "tests": [{"t": "تحليل أثر تنويع الاستراتيجيات", "id": "1zhJJ9ElXVyV0lgQfBoStv3Gt6mbj4SuI", "k": "pdf"}, {"t": "تقرير قياس الأثر", "id": "1zEt7KnxJtDqwtwCtpuWXYynZFkawv3gu", "k": "pdf"}, {"t": "جدول تشخيص الطالبات", "id": "1tL0PrRSnRzmTILTvx3l47jyu-aJRVCx8", "k": "pdf"}, {"t": "تقرير تنوع أساليب التقويم", "id": "1ccX_jkZx-SbpzrI4lSCqTvPyWeS6Y5tB", "k": "pdf"}, {"t": "تقرير تنوع أساليب التقويم", "id": "1YfMVk6QR6xEAfjCpVu3RZnurgrs2irgC", "k": "pdf"}, {"t": "تقرير تشخيص الفجوات التعليمية", "id": "1WEGHn4YWHGIO6C5cP3BysP7gea1hxmfH", "k": "pdf"}, {"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة", "id": "1QofK-Gr4_av_UDpMZiGiqBfhy4DqA0qg", "k": "pdf"}, {"t": "نتائج التشخيص واستراتيجيات التدريس المناسبة", "id": "1L1OFg9tSzj-WGv-B4uq_Au-IVI1t8Mxs", "k": "pdf"}, {"t": "تحليل أثر تنويع الاستراتيجيات", "id": "1HNykpRRd6NWJmA5gKEQmL7Iu3cKOWOiW", "k": "pdf"}, {"t": "تحليل نتائج الاختبار التشخيصي القبلي", "id": "1FOz5VJsrdjyAwjZ-tdPmOP4-qs9O_FXx", "k": "pdf"}, {"t": "تقرير تنوع أساليب التقويم", "id": "19J0EFJNCMtfm-XfX4L6jVe1qrnGYox9X", "k": "pdf"}, {"t": "كشف رصد الدرجات", "id": "1zeX1ScFNjdjY_NwpJs92eKFnddPANK9_", "k": "pdf"}, {"t": "نموذج اختبار", "id": "1nhFCSf3j17vZZ19XzoPmkxIU_RvOYgep", "k": "pdf"}, {"t": "تقرير قياس الأثر", "id": "1lazd-I9QhgKqvleQPTqNpVW82DDo2VqX", "k": "pdf"}, {"t": "تقرير قياس الأثر", "id": "1ghViXDlvFxTaDVw7NFcC1LRPUnbi5GsC", "k": "docx"}, {"t": "كشف رصد الدرجات", "id": "1eMPclGJBuxZUehCPCBJ5BkRgFh3COcYU", "k": "pdf"}, {"t": "تقرير تشخيص الفجوات التعليمية", "id": "1bZBzpbfvPrhdzfBnxAMt9V7r9ScxWScL", "k": "pdf"}, {"t": "تحليل النتائج بالرسوم البيانية", "id": "1C4hjJtneyyAy7E2zcJnGKCCg5hLgSfkN", "k": "pdf"}, {"t": "كشف رصد الدرجات", "id": "18lnSkwOxluu_LmueUgl2Y4IUGqnFDy93", "k": "pdf"}], "curr": [{"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي", "id": "1yYRd1cyIvewetYVSaM5Qa95r8ClPCftf", "k": "pdf"}, {"t": "تقرير التغذية الراجعة", "id": "1vkcuo8hYA-6bP1keFVZCBLK5Jbb5Er4h", "k": "pdf"}, {"t": "الجدول الزمني للتغذية الراجعة", "id": "1ro3cT3Ur6FLl5vnP08dIzWJxTWIA889A", "k": "pdf"}, {"t": "تقرير إعداد وتنفيذ خطة التعلم", "id": "1pF_-gJa89Pb0Sqt21QYp1IXsDHv-CxmR", "k": "pdf"}, {"t": "تقرير متابعة دخول الطالبات لمنصة مدرستي", "id": "1fPj587OxaJw1scckqN7gI7VARnZLM2Dv", "k": "pdf"}, {"t": "تقرير البرامج الرقمية", "id": "1eYc6lbwBoedi9dqdGjAoQzSPFszTi0N0", "k": "pdf"}, {"t": "تقرير البرامج الرقمية العلاجية", "id": "1cZx6RiALd2f9QOcCchICxvwO97vC-2u-", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية", "id": "1SjO7mPfMi2zkaEQe4WCSQObdAJrqyrme", "k": "pdf"}, {"t": "تقرير تنفيذ مبادرة تعليمية", "id": "1SURnkGF45-0-yFthazYLJZTJhBATm8fU", "k": "pdf"}, {"t": "الجدول الزمني للتغذية الراجعة", "id": "1STlGhu-p7VXN0tl52PmY8tFgFqaig83t", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية", "id": "1PH-MAwA0H6jz53thS-JNGjDvgbkrnlwZ", "k": "docx"}, {"t": "تقرير البرامج الرقمية العلاجية", "id": "1GuuYT1XUub5v-eRWK6w71266li_epM9O", "k": "pdf"}, {"t": "تقرير البرامج الرقمية العلاجية", "id": "1E5adhPxzaC_Y3qv5eaGzue6Ik1si9d4t", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية", "id": "1Af9HhYrmTo2OqG9EkK2IPG5hskKgBuJu", "k": "pdf"}, {"t": "تقرير تهيئة البيئة التعليمية", "id": "1AUIGFrXmBjwTS0pFJUTcz3Ax0stGHS3T", "k": "pdf"}, {"t": "خطة علاجية", "id": "16vTyny38Ak48uJI6KogD7EFV05_USGJM", "k": "pdf"}, {"t": "تقرير متابعة أداء الطالبات", "id": "11Mr6gsKinK2rvAGYcrIiKbe1nQH1H8F8", "k": "pdf"}, {"t": "تقرير نشاط صفي", "id": "1fg8qgiMBUIJ5nyv35QMtBSwKwQqGXqfW", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية", "id": "1SpNjdeQ3R5P6Npk5Zs9dwL6hjxWZ4ogH", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية", "id": "1JjXfSicAGhBZ_3wf6ct7E6TY3BhpUYJX", "k": "pdf"}, {"t": "تقرير تنفيذ استراتيجية تعليمية", "id": "10riD3wsbi_eR8AYDPXAPzbcbwcZy8Aqg", "k": "pdf"}], "extra": [{"t": "تقرير تهيئة بيئة المتعلمات للمشاركة في الأنشطة", "id": "1xVj0wpMOdqgp7237MZx0ODSazWOZA-2v", "k": "pdf"}, {"t": "تقرير نشاط طلابي", "id": "1K0guLuBcNjciOLcZ8Rwr1PgrWzYo_r8R", "k": "pdf"}], "qudrat": [{"t": "تقرير تنفيذ حصة القدرات", "id": "1uetlAcvwGVyZ953bfsd4t5yNjvfOADIZ", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "1aRBjsd0s1-Kd6cJKKPSvhO_7g_QcxoUD", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "1VvxYoq8tYclzFNNyzXcS_Ccp4EB7FN8q", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "1U2FCckfCAmBKmxGvPVELNI1AX5UtWkiI", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "1H0gdZHG6Cw4JWqY6iooZzXnFgZcabdOv", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "1Awy2pvmzY6Spl845btFrDvcY5Rln-Rxk", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "11Bz87dVpVM6UtYab-QgYXamW8F44qP6N", "k": "pdf"}, {"t": "تقرير تنفيذ حصة القدرات", "id": "115A2kBzZmi5Vi59IHACej5d0lg2XwBLs", "k": "pdf"}, {"t": "تقرير الأسبوع الثاني للقدرات (المفردة الشاذة)", "id": "1QmMM33nMlXFIjnyr5yjpATWhWa8n05QQ", "k": "pdf"}], "enrich": [{"t": "خطة إثرائية", "id": "1pbmtCRxEEnMRhug3yy3RXQbUih1B4fdf", "k": "pdf"}, {"t": "شواهد الحصة الإثرائية", "id": "1lCbIAyLmLhaI_dxCyqO3zh1Bz3lMvB6u", "k": "pdf"}, {"t": "شواهد الحصة الإثرائية", "id": "1X0Rkrxj0s6TEiiYFMtaCeD2HCCd3QeLj", "k": "pdf"}, {"t": "خطة إثرائية", "id": "1NOAw-9vkD-9cA5ZzFZlSh2y-oB9YTcJo", "k": "pdf"}, {"t": "شواهد الحصة الإثرائية", "id": "187ARD5jpOT3VatwgBNMfV-AcSoFCs4RB", "k": "pdf"}, {"t": "خطة إثرائية", "id": "10MaPgGG_7aC8u6HoHdkPbZd92xm9eo57", "k": "pdf"}], "growth": [{"t": "تقرير جلسات مجتمعات التعلم المهنية", "id": "1oKjHFznQbuTVpp_5c5jmWMsQPrrnce5I", "k": "pdf"}, {"t": "تقرير جلسات مجتمعات التعلم المهنية", "id": "1Yjt3s5EMO5zB9HuTx3rraPHKyZpwxCjk", "k": "pdf"}, {"t": "تقرير التفاعل مع مجتمع التعلم المهني", "id": "1lyNQXRobjqcNgSIxhhleXuLHV4R-DvD3", "k": "pdf"}, {"t": "استمارة متابعة", "id": "1kHwii3LcWo1Vq7dOO7Ob73wgSBp3YK_o", "k": "pdf"}, {"t": "شهادة حضور: تعزيز المهارات الأساسية في اللغة العربية المستهدفة في PISA (9 ساعات)", "id": "1qBHTnx50imKc26oBqb4iiTEJZm9k7X6e", "k": "img"}, {"t": "شهادة حضور: مهارات التحدث والقراءة (6 ساعات)", "id": "1LOh-NUqZvJ7BEsY4mhaYKTPGSAXm2b5j", "k": "img"}, {"t": "شهادة حضور: برنامج تدريبي – المعهد الوطني للتطوير المهني التعليمي", "id": "1go2_opGaTRxI-GmRnKAEisQVrvpvGBun", "k": "img"}, {"t": "شهادة حضور: التقويم من أجل التعلم (6 ساعات)", "id": "1wcSvGhiWot8UOUfe5kjZtpEPnYH1uNei", "k": "img"}], "visits": [{"t": "استمارة الزيارات التبادلية", "id": "1o8-1BcHr-9-fbTsYBTVx5oY9xQk-tgOk", "k": "pdf"}, {"t": "استمارة الزيارات التبادلية", "id": "1ZArgRoqBvBwN_2f8hXrroAqf-g-26FEm", "k": "pdf"}, {"t": "استمارة الزيارات التبادلية", "id": "1XBNfAvYkTVbFILYmU3Z4XqNLtLf1R7aY", "k": "pdf"}, {"t": "استمارة الزيارة الصفية", "id": "1NOPB1K9IIAO_QAZTojdHo0JLLtisZET8", "k": "pdf"}, {"t": "استمارة الزيارة الصفية", "id": "1nSMItLwz6_SUSywvjmWeNFqIz6Ls-X9s", "k": "pdf"}, {"t": "استمارة الزيارة الصفية", "id": "1aXKDaKrkIDFR5rJIFJErmFhfc60yDtUU", "k": "pdf"}, {"t": "استمارة الزيارة الصفية", "id": "1YN4G_RFxMt3-YzLL4a5rkwJGIEKWyTmc", "k": "pdf"}, {"t": "استمارة الزيارة الصفية", "id": "1P1WZ8hoAtsybtIGZaj_QVMU7gi2_2Cvx", "k": "pdf"}, {"t": "استمارة الزيارة الصفية", "id": "1GJmjSRkwd2XktsoQxQ7VHl4IYtOrqaFO", "k": "pdf"}], "skills": [{"t": "مهارات مادة الكفايات اللغوية", "id": "1lEvkssOtzm7p-xNjY7z8Rl_cyQ_d_q9L", "k": "pdf"}, {"t": "مصفوفة نواتج التعلم المستهدفة", "id": "1kBvX36T5wY_IIDNjzU2PlkP1e5TanmCC", "k": "pdf"}, {"t": "مصفوفة نواتج التعلم المستهدفة", "id": "1k0T-h0dII1xeZubwN_AZMpQln955CX6n", "k": "pdf"}, {"t": "مهارات مادة الكفايات اللغوية", "id": "1Sv1jibT6QIMWoNjdSFXeKP9T1b4w2P7h", "k": "docx"}], "students": [{"t": "تقرير المشاريع الطلابية", "id": "1MJUeWLjFBULnAodVcaODaDbEqGvP41iV", "k": "pdf"}, {"t": "تقرير متابعة واجبات الطالبات", "id": "1KUDSHq4Cz0cFIFzNpfD_Ueh_zIr85FCc", "k": "pdf"}, {"t": "تقرير المشاريع الرقمية للطالبات", "id": "1Ijus9ZlIibfpsMt6qEI0fGsg8Q99Lz3b", "k": "pdf"}, {"t": "تقرير البحوث الرقمية للطالبات", "id": "1u_aKqc0kWe8qUSMNAnct-Z6FhKkRJOAW", "k": "pdf"}], "waiting": [{"t": "تقرير تنفيذ حصة انتظار", "id": "17Isqf8xTkEm_H2wJi4DA5alMHd_rVjNR", "k": "pdf"}, {"t": "تقرير حصة الاحتياط", "id": "1FJu-qFlwc4Ry2LlMKTzYKZf8tRSqAd7v", "k": "pdf"}, {"t": "تقرير تنفيذ حصة انتظار ٣", "id": "13Vlb9-yvh3IzsQD5kFTdKCe5fUyZBMli", "k": "docx"}], "dist": [{"t": "توزيع منهج الكفايات اللغوية ٢", "id": "11fG9dVAjLmMEjZNBUm2RiKfsA00lxDhr", "k": "pdf"}, {"t": "توزيع المنهج", "id": "1ytR3_tS1JuOG3Qhxy847zJSzv_E6Q1gH", "k": "pdf"}], "knowledge": [{"t": "بحث إجرائي: مشكلة المدود والهمزات في الإملاء لدى طالبات الصف الثاني الثانوي", "id": "1LYXFzkjglScytfeCpV359pmch-coJssQ", "k": "docx"}, {"t": "خطة البحث الإجرائي", "id": "12UqbyfCNsyp1YheLnrFhl6wkh0O1DPz5", "k": "docx"}], "vision": [{"t": "رؤية ورسالة مدارس العصر النموذجية", "id": "1_vS8XT3B28YABdjoCd8_QyQJRQeYqpOt", "k": "pdf"}], "cv": [{"t": "السيرة الذاتية", "id": "1qRzRUAUoPd9iVLG22IcoOutjOSQzUDYc", "k": "pdf"}, {"t": "السيرة الذاتية التفصيلية", "id": "1r1jCeoYC4nGQmxFCjZRzlyIdCsZHyPJy", "k": "pdf"}], "schedule": [{"t": "جدول الحصص", "id": "1fUtc86lnwJUHyRfVzGYaN0qetGhuT4gH", "k": "pdf"}]};
+let TXT = {
  cv:`<div class="txt"><div class="cards"><div><b>التخصص والمؤهل</b>بكالوريوس لغة عربية</div><div><b>الخبرة</b>خبرة تسع سنوات في مجال التدريس في مختلف المراحل</div><div><b>شهادة مهنية</b>مدرب معتمد (TOT)</div></div>
 <h3>الخبرات المهنية</h3><ul><li>معلمة لغة عربية في مدارس طلائع الغد لمدة أربع سنوات وترم.</li><li>معلمة لغة عربية في مدارس علماء الغد لمدة عامين.</li><li>معلمة لغة عربية في مدارس العلم والإيمان لمدة عامين.</li><li>معلمة في مدارس سما العالمية لمدة عام.</li><li>معلمة لغة عربية في مدارس رياض الصالحين لمدة عام ونصف.</li><li>مديرة روضة السلام الأهلية لمدة عام.</li></ul>
 <h3>المهارات</h3><ul><li>الذكاء الاجتماعي والقدرة على التعامل مع الآخرين.</li><li>حب العمل والمبادرة، وتقبّل التوجيهات والسعي المستمر للتطوير.</li><li>مهارات إدارة المواقف، والالتزام بالوقت والدقة في المواعيد.</li><li>الإبداع والابتكار في العمل.</li></ul></div>`,
@@ -817,41 +185,135 @@ const TXT = {
  subjgoals:`<div class="txt"><p>تهدف مادة الكفايات اللغوية إلى أن تكون الطالبة قادرة على:</p><ul><li>فهم المقروء وتحليله واستنتاج الأفكار الرئيسة والضمنية.</li><li>توظيف المفردات والأساليب اللغوية في سياقات متنوعة.</li><li>تطبيق القواعد النحوية والإملائية في الكتابة والتحدث.</li><li>التعبير الكتابي والشفهي بلغة سليمة ومنظمة.</li><li>تنمية مهارات التفكير الناقد في قراءة النصوص وتقويمها.</li><li>الاستعداد لاختبار القدرات العامة (الجزء اللفظي).</li></ul></div>`,
  conclusion:`<div class="txt"><p>وفي ختام هذا الملف، أحمد الله على ما يسّر من عمل خلال هذا العام، وأسأله أن يكون ما قدمته في ميزان الحسنات، وأن ينفع به بناتي الطالبات.</p><p>والشكر موصول لإدارة المدرسة ممثلة في المديرة الفاضلة أ. عبير بنت حميد المالكي، ولكل من أسهم في دعم العملية التعليمية. والحمد لله رب العالمين.</p></div>`
 };
+let S = DEF_S.map(s=>s.slice());
+let FILES = JSON.parse(JSON.stringify(DEF_FILES));
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const cnt = k => (FILES[k]||[]).length;
-const total = Object.values(FILES).reduce((a,b)=>a+b.length,0);
-$('stats').innerHTML = [[total,'شاهدًا وملفًا'],[S.length-1,'بندًا في الملف'],[cnt('growth')+cnt('visits'),'شاهد نمو مهني'],[cnt('curr')+cnt('qudrat')+cnt('enrich')+cnt('tests'),'تقرير منهجي وتحليل']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-$('side').innerHTML = S.map(([k,t],i)=>`<a href="#${k}" data-k="${k}"><span class="lbl">${IC[k]||''}<span>${i?`<span class="n">${i}</span>`:''}${t}</span></span>${cnt(k)?`<small>${cnt(k)}</small>`:''}</a>`).join('');
-const kindLbl = {pdf:'PDF',docx:'Word',img:'صورة'}, kindIco={pdf:'📄',docx:'📝',img:'🖼️'};
-const card = f => `<button class="f" data-id="${esc(f.id)}" data-t="${esc(f.t)}"><div class="th">${kindIco[f.k]||'📄'}<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w400" onerror="this.remove()"></div><div class="bd"><span class="kd">${kindLbl[f.k]||'ملف'}</span><b>${esc(f.t)}</b></div></button>`;
+const icon = k => { const s=S.find(x=>x[0]===k); return (s && ICONS[(s[3]||'').trim()]) || ICONS['مستند']; };
+
+/* ---------- عرض الملفات ---------- */
+const kindLbl = {pdf:'PDF',docx:'Word',img:'صورة',xlsx:'Excel',pptx:'عرض',folder:'مجلد',yt:'فيديو',link:'رابط',file:'ملف'};
+const kindIco = {pdf:'📄',docx:'📝',img:'🖼️',xlsx:'📊',pptx:'📽️',folder:'📁',yt:'▶️',link:'🔗',file:'📄'};
+const thumb = f => f.k==='yt' ? `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`
+  : (f.k==='folder'||f.k==='link') ? '' : `https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w400`;
+const card = f => `<button class="f" data-id="${esc(f.id||'')}" data-k="${esc(f.k)}" data-u="${esc(f.u||'')}" data-t="${esc(f.t)}"><div class="th">${kindIco[f.k]||'📄'}${thumb(f)?`<img loading="lazy" alt="" src="${thumb(f)}" onerror="this.remove()">`:''}</div><div class="bd"><span class="kd">${kindLbl[f.k]||'ملف'}</span><b>${esc(f.t)}</b></div></button>`;
+function numbered(list){ const c={},n={}; list.forEach(f=>c[f.t]=(c[f.t]||0)+1); return list.map(f=>c[f.t]>1?{...f,t:`${f.t} (${n[f.t]=(n[f.t]||0)+1})`}:f); }
 function groups(list){ const g=new Map(); list.forEach(f=>{const b=f.t.replace(/ \(\d+\)$/,''); if(!g.has(b)) g.set(b,[]); g.get(b).push(f)}); return g; }
+
 function render(k){
+  let h='';
+  if(k==='icons'){
+    $('mTitle').textContent='الأيقونات المتاحة';
+    h=`<h2>الأيقونات المتاحة</h2><p class="lead">اكتب اسم الأيقونة كما هو في عمود «الأيقونة» بتبويب «البنود» في الشيت.</p><div class="icgrid">${Object.entries(ICONS).map(([n,svg])=>`<div>${svg}<b>${esc(n)}</b></div>`).join('')}</div>`;
+    $('main').innerHTML=h; return;
+  }
   const i = Math.max(0,S.findIndex(s=>s[0]===k)); const [key,title,lead] = S[i];
   document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.dataset.k===key));
   $('mTitle').textContent = title;
-  let h='';
   if(key==='home'){
-    h = `<h2>مرحبًا بكم في ملف إنجازي</h2><p class="lead">اختر أي بند من القائمة لاستعراض محتواه وشواهده. يمكن معاينة جميع الملفات داخل الموقع مباشرة.</p><div class="home-grid">${S.slice(1).map(([kk,t],j)=>`<a href="#${kk}"><span class="hi">${IC[kk]||''}</span><span class="n">البند ${j+1}</span><b>${t}</b><span>${cnt(kk)?cnt(kk)+' ملف':(TXT[kk]?'محتوى نصي':'—')}</span></a>`).join('')}</div>`;
+    h = `<h2>مرحبًا بكم في ملف إنجازي</h2><p class="lead">اختر أي بند من القائمة لاستعراض محتواه وشواهده. يمكن معاينة جميع الملفات داخل الموقع مباشرة.</p><div class="home-grid">${S.slice(1).map(([kk,t],j)=>`<a href="#${kk}"><span class="hi">${icon(kk)}</span><span class="n">البند ${j+1}</span><b>${esc(t)}</b><span>${cnt(kk)?cnt(kk)+' ملف':(TXT[kk]?'محتوى نصي':'—')}</span></a>`).join('')}</div>`;
   } else {
-    h = `<h2 class="ht"><span class="hi">${IC[key]||''}</span>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}${TXT[key]||''}`;
-    const list = FILES[key]||[];
+    h = `<h2 class="ht"><span class="hi">${icon(key)}</span>${esc(title)}</h2>${lead?`<p class="lead">${esc(lead)}</p>`:''}${TXT[key]||''}`;
+    const list = numbered(FILES[key]||[]);
     if(list.length){ const g=groups(list); if(g.size>1 && list.length>6){ g.forEach((fs,b)=>{ h+=`<div class="grp">${esc(b)} <small>${fs.length}</small></div><div class="files">${fs.map(card).join('')}</div>`; }); } else h += `<div class="files">${list.map(card).join('')}</div>`; }
     else if(!TXT[key]) h += `<div class="empty">لا توجد ملفات مرفوعة لهذا البند حاليًا.</div>`;
     const p=S[i-1], n=S[i+1];
-    h += `<div class="pager">${p?`<a href="#${p[0]}"><small>السابق</small>${p[1]}</a>`:''}${n?`<a class="nx" href="#${n[0]}"><small>التالي</small>${n[1]}</a>`:''}</div>`;
+    h += `<div class="pager">${p?`<a href="#${p[0]}"><small>السابق</small>${esc(p[1])}</a>`:''}${n?`<a class="nx" href="#${n[0]}"><small>التالي</small>${esc(n[1])}</a>`:''}</div>`;
   }
   $('main').innerHTML = h;
 }
-function route(){ render(location.hash.slice(1)||'home'); $('side').classList.remove('open'); $('closeNav').hidden=true; }
+function boot(){
+  const total = Object.values(FILES).reduce((a,b)=>a+b.length,0);
+  const withFiles = S.slice(1).filter(s=>cnt(s[0])).length;
+  $('stats').innerHTML = [[total,'شاهدًا وملفًا'],[S.length-1,'بندًا في الملف'],[withFiles,'بندًا موثقًا بالشواهد'],[cnt('growth')+cnt('visits'),'شاهد نمو مهني']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('side').innerHTML = S.map(([k,t],i)=>`<a href="#${k}" data-k="${k}"><span class="lbl">${icon(k)}<span>${i?`<span class="n">${i}</span>`:''}${esc(t)}</span></span>${cnt(k)?`<small>${cnt(k)}</small>`:''}</a>`).join('');
+  route();
+}
+function route(){ render(decodeURIComponent(location.hash.slice(1))||'home'); $('side').classList.remove('open'); $('closeNav').hidden=true; }
+
+/* ---------- القراءة من Google Sheets ---------- */
+const KIND = {'pdf':'pdf','word':'docx','وورد':'docx','صورة':'img','صوره':'img','excel':'xlsx','اكسل':'xlsx','إكسل':'xlsx','عرض':'pptx','بوربوينت':'pptx','مجلد':'folder','فيديو':'yt','رابط':'link'};
+function parseLink(u){
+  u=String(u).trim(); let m;
+  if((m=u.match(/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|embeddedfolderview\?id=)([\w-]{10,})/))) return {id:m[1],k:'folder'};
+  if((m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/))) return {id:m[1],k:'yt'};
+  if((m=u.match(/(?:docs|drive)\.google\.com\/.*?\/d\/([\w-]{20,})/)) || (m=u.match(/[?&]id=([\w-]{20,})/))) return {id:m[1]};
+  if(/^[\w-]{25,}$/.test(u)) return {id:u};
+  if(/^https?:\/\//.test(u)) return {k:'link',u};
+  return null;
+}
+function txt2html(s){
+  const out=[]; let ul=[];
+  const flush=()=>{ if(ul.length){ out.push(`<ul>${ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`); ul=[]; } };
+  String(s).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(l=>{
+    if(/^[-•*–]\s*/.test(l)) ul.push(l.replace(/^[-•*–]\s*/,''));
+    else { flush(); out.push(/^#+\s*/.test(l)?`<h3>${esc(l.replace(/^#+\s*/,''))}</h3>`:`<p>${esc(l)}</p>`); }
+  }); flush();
+  return `<div class="txt">${out.join('')}</div>`;
+}
+function gv(sheet){ return new Promise((res,rej)=>{
+  const cb='__gv'+Math.random().toString(36).slice(2), s=document.createElement('script');
+  const done=()=>{ clearTimeout(to); delete window[cb]; s.remove(); };
+  const to=setTimeout(()=>{ done(); rej('timeout'); },9000);
+  window[cb]=r=>{ done(); if(!r||r.status==='error'||!r.table) return rej(r);
+    const cols=r.table.cols.map(c=>norm(c.label));
+    res(r.table.rows.map(row=>{ const o={}; cols.forEach((c,i)=>{ const x=row.c&&row.c[i]; o[c]=x?String(x.f!=null?x.f:(x.v!=null?x.v:'')).trim():''; }); return o; })); };
+  s.onerror=()=>{ done(); rej('net'); };
+  s.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=${encodeURIComponent(sheet)}&_=${Date.now()}`;
+  document.head.appendChild(s);
+}); }
+const get = (o,word) => { const w=norm(word), ks=Object.keys(o); const k=ks.find(c=>c===w)||ks.find(c=>c.startsWith(w))||ks.find(c=>c.includes(w)); return k?o[k]:''; };
+
+function applyInfo(rows){
+  const m={}; rows.forEach(r=>{ const k=Object.values(r)[0], v=Object.values(r)[1]; if(k) m[norm(k)]=v||''; });
+  const f = w => { const k=Object.keys(m).find(x=>x.includes(norm(w))); return k?m[k]:''; };
+  const name=f('اسم'), job=f('الوظيف'), year=f('العام'), tags=f('الوسوم'), av=f('حرف'), boss=f('مدير');
+  if(name){ $('hName').textContent=name; document.title='ملف إنجاز '+name.replace(/^(المعلمة|المعلم|الأستاذة|الأستاذ)\s+/,''); }
+  if(job) $('hJob').textContent=job;
+  if(year) $('hK').textContent='ملف الإنجاز الإلكتروني – العام الدراسي '+year;
+  if(tags) $('hTags').innerHTML=tags.split(/[،,\n]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+  if(av) $('hAv').textContent=av.trim().slice(0,2);
+  $('fInfo').innerHTML=`<b>${esc(name||$('hName').textContent)}</b><br>${esc(job||$('hJob').textContent)}${boss?`<br>مديرة المدرسة: ${esc(boss)}`:''}${year?`<br><small>العام الدراسي ${esc(year)}</small>`:''}`;
+}
+async function loadSheet(){
+  if(!SHEET_ID || SHEET_ID.indexOf('__')===0) return;
+  try{
+    const [info,secs,files] = await Promise.all([gv('البيانات').catch(()=>null), gv('البنود'), gv('الملفات')]);
+    const byTitle=new Map(DEF_S.map(s=>[norm(s[1]),s])), used=new Set(['home']), t2k=new Map(), nS=[DEF_S[0]];
+    secs.forEach((r,i)=>{ const title=get(r,'البند'); if(!title) return;
+      const d=byTitle.get(norm(title)); let key=d?d[0]:'b'+(i+1); while(used.has(key)) key+='x'; used.add(key);
+      nS.push([key,title,get(r,'الوصف')||null,get(r,'الايقونه')||(d?d[3]:'')]); t2k.set(norm(title),key);
+      const tx=get(r,'نص'); if(tx) TXT[key]=txt2html(tx); });
+    const kindById={}; Object.values(DEF_FILES).flat().forEach(f=>kindById[f.id]=f.k);
+    const nF={};
+    files.forEach(r=>{ const key=t2k.get(norm(get(r,'البند'))), link=get(r,'رابط'); if(!key||!link) return;
+      const f=parseLink(link); if(!f) return; f.t=get(r,'اسم')||'ملف';
+      const typ=norm(get(r,'النوع')).toLowerCase(); f.k = KIND[typ] || f.k || kindById[f.id] || 'file';
+      (nF[key]=nF[key]||[]).push(f); });
+    if(nS.length>1){ S=nS; FILES=nF; }
+    if(info) applyInfo(info);
+    boot();
+  }catch(e){ console.warn('تعذر تحميل الشيت، تم عرض النسخة المحفوظة', e); }
+}
+
+/* ---------- الأحداث ---------- */
 addEventListener('hashchange',()=>{route(); scrollTo({top: innerWidth>900 ? document.querySelector('.wrap').offsetTop-10 : document.querySelector('.wrap').offsetTop-60})});
-route();
-$('main').addEventListener('click',e=>{ const b=e.target.closest('.f'); if(!b) return; const id=b.dataset.id;
-  $('dTitle').textContent=b.dataset.t; $('dOpen').href=`https://drive.google.com/file/d/${encodeURIComponent(id)}/view`; $('dFrame').src=`https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`; $('dlg').showModal(); });
+$('main').addEventListener('click',e=>{ const b=e.target.closest('.f'); if(!b) return; const {id,k,u,t}=b.dataset;
+  if(k==='link'){ open(u,'_blank','noopener'); return; }
+  const E=encodeURIComponent(id);
+  const [view,prev] = k==='folder' ? [`https://drive.google.com/drive/folders/${E}`,`https://drive.google.com/embeddedfolderview?id=${E}#grid`]
+    : k==='yt' ? [`https://youtu.be/${E}`,`https://www.youtube.com/embed/${E}`]
+    : [`https://drive.google.com/file/d/${E}/view`,`https://drive.google.com/file/d/${E}/preview`];
+  $('dTitle').textContent=t; $('dOpen').href=view; $('dOpen').textContent=k==='yt'?'فتح في يوتيوب':'فتح في Drive'; $('dFrame').src=prev; $('dlg').showModal(); });
 $('dClose').onclick=()=>{ $('dlg').close(); };
 $('dlg').addEventListener('close',()=>{ $('dFrame').src='about:blank'; });
 $('openNav').onclick=()=>{ $('side').classList.add('open'); $('closeNav').hidden=false; };
 $('closeNav').onclick=()=>{ $('side').classList.remove('open'); $('closeNav').hidden=true; };
+boot();
+loadSheet();
 }
 </script>
 </body>
